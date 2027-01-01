@@ -1,0 +1,78 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isGroupMember(groupId) {
+      return isSignedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds;
+    }
+
+    function isGroupAdmin(groupId) {
+      let group = get(/databases/$(database)/documents/groups/$(groupId)).data;
+      return isSignedIn() &&
+        request.auth.uid in group.memberIds &&
+        group.memberRoles[request.auth.uid] in ['owner', 'admin'];
+    }
+
+    // User profiles: owners can read/update their own profile; prevents global enumeration
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isSignedIn() && request.auth.uid == uid;
+      allow update: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+
+    // Groups: active members can read; owner/admin can update metadata ONLY.
+    // Membership changes (memberIds, memberRoles, members) run server-side via Admin SDK.
+    match /groups/{groupId} {
+      allow read: if isSignedIn() && request.auth.uid in resource.data.memberIds;
+      allow create: if isSignedIn() &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.auth.uid in request.resource.data.memberIds &&
+        request.resource.data.memberRoles[request.auth.uid] == 'owner' &&
+        request.resource.data.memberIds.size() == 1;
+      allow update: if isGroupAdmin(groupId) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'description', 'category', 'simplifyDebts', 'smartSettlementEnabled', 'updatedAt']);
+      allow delete: if false;
+
+      // Expenses: read-only for members; ALL writes enforced atomically by Cloud Functions
+      match /expenses/{expenseId} {
+        allow read: if isGroupMember(groupId);
+        allow write: if false;
+      }
+
+      // Settlements: read-only for members; ALL writes enforced atomically by Cloud Functions
+      match /settlements/{settlementId} {
+        allow read: if isGroupMember(groupId);
+        allow write: if false;
+      }
+
+      // Append-only audit logs: read-only for members
+      match /activityLogs/{logId} {
+        allow read: if isGroupMember(groupId);
+        allow write: if false;
+      }
+    }
+
+    // Group invitations: admin-only read of metadata (tokenHash stored, never raw tokens);
+    // ALL creation, preview, acceptance, and revocation run through Cloud Functions
+    match /groupInvitations/{inviteId} {
+      allow read: if isSignedIn() && isGroupAdmin(resource.data.groupId);
+      allow write: if false;
+    }
+
+    // Notifications: strictly owner-scoped; only readAt may be updated by client
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt']);
+      allow create, delete: if false;
+    }
+  }
+}

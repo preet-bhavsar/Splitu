@@ -30,8 +30,15 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
+# local env files & service account keys (NEVER commit!)
+.env
 .env*.local
+web/.env
+web/.netlify/
+web/dist/
+serviceAccountKey.json
+web/serviceAccountKey.json
+*firebase-adminsdk*.json
 
 # typescript
 *.tsbuildinfo
@@ -39,3 +46,15 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Netlify generated files
+.netlify/
+**/.netlify/
+
+# All environment files except examples
+.env.*
+!.env.example
+!**/.env.example
+
+# Build output
+**/dist/
