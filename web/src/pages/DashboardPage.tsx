@@ -228,7 +228,7 @@ export function DashboardPage() {
                 <BarChart data={dashboardStats.monthlyChart}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                   <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v}`} />
+                  <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
                   <Tooltip
                     formatter={(val: number) => `₹${val.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`}
                     contentStyle={{ borderRadius: 12, borderColor: '#E2E8F0' }}

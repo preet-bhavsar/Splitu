@@ -1,5 +1,5 @@
 [build]
-  command = "npm --prefix web run build"
+  command = "npm --prefix web ci && npm --prefix web run build"
   publish = "web/dist"
   functions = "web/netlify/functions"
 
@@ -8,7 +8,7 @@
   external_node_modules = ["firebase-admin"]
 
 [dev]
-  command = "npm run dev"
+  command = "npm --prefix web run dev"
   targetPort = 5173
   port = 8888
   framework = "#custom"

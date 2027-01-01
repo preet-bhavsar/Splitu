@@ -108,7 +108,7 @@ export function AnalyticsPage() {
               <AreaChart data={stats.monthlyData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                 <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v}`} />
+                <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
                 <Tooltip formatter={fmtTooltip} contentStyle={{ borderRadius: 12 }} />
                 <Legend />
                 <Area type="monotone" dataKey="total" name="Group Total" stroke="#059669" fill="#D1FAE5" strokeWidth={2.5} />
@@ -141,7 +141,7 @@ export function AnalyticsPage() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.groupData} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(v) => `₹${v}`} />
+                <XAxis type="number" tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(v: number) => `₹${v}`} />
                 <YAxis type="category" dataKey="name" width={125} tick={{ fontSize: 11, fill: '#334155' }} />
                 <Tooltip formatter={fmtTooltip} contentStyle={{ borderRadius: 12 }} />
                 <Bar dataKey="value" name="Total Spend" fill="#059669" radius={[0, 6, 6, 0]} />
@@ -157,7 +157,7 @@ export function AnalyticsPage() {
               <BarChart data={stats.contributionData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                 <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v}`} />
+                <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
                 <Tooltip formatter={fmtTooltip} contentStyle={{ borderRadius: 12 }} />
                 <Bar dataKey="value" name="Paid" fill="#0D9488" radius={[6, 6, 0, 0]} />
               </BarChart>
