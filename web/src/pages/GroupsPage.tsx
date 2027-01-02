@@ -64,7 +64,7 @@ export function GroupsPage() {
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-xs">
-          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -80,8 +80,8 @@ export function GroupsPage() {
               onClick={() => setCategory(c)}
               className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 category === c
-                  ? 'bg-emerald-600 text-white'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'bg-[#FF7A00] text-[#0B0B0D] font-bold'
+                  : 'border border-[#303034] bg-[#171719] text-[#A1A1AA] hover:bg-[#222225]'
               }`}
             >
               {c}
@@ -101,33 +101,33 @@ export function GroupsPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rows.map(({ group, totalSpend, expenseCount, myNet, activeMembers }) => (
             <Link key={group.id} to={`/groups/${group.id}`}>
-              <Card className="flex h-full flex-col justify-between transition-all hover:border-emerald-200 hover:shadow-elevated">
+              <Card className="flex h-full flex-col justify-between transition-all hover:border-[#FF7A00]/50 hover:shadow-elevated">
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF7A00]/15 text-[#FF7A00]">
                       {categoryIcon(group.category)}
                     </div>
                     <Badge tone="neutral">{group.category}</Badge>
                   </div>
-                  <h3 className="mt-4 text-lg font-extrabold text-slate-900">{group.name}</h3>
+                  <h3 className="mt-4 text-lg font-extrabold text-white">{group.name}</h3>
                   {group.description ? (
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-500">{group.description}</p>
+                    <p className="mt-1 line-clamp-2 text-xs text-[#A1A1AA]">{group.description}</p>
                   ) : null}
                 </div>
 
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <div className="flex items-center justify-between text-xs text-slate-500">
+                <div className="mt-5 border-t border-[#303034] pt-4">
+                  <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
                     <span>{activeMembers} members · {expenseCount} expenses</span>
                     <span>Total: {formatINR(totalSpend, { compactWhole: true })}</span>
                   </div>
                   <div className="mt-2.5 flex items-center justify-between">
                     <div>
                       <MoneyText paise={myNet} colored showSign className="text-base" />
-                      <span className="ml-1.5 text-xs text-slate-500">
+                      <span className="ml-1.5 text-xs text-[#A1A1AA]">
                         {myNet > 0 ? 'owed to you' : myNet < 0 ? 'you owe' : 'settled up'}
                       </span>
                     </div>
-                    <ChevronRight size={16} className="text-slate-400" />
+                    <ChevronRight size={16} className="text-[#71717A]" />
                   </div>
                 </div>
               </Card>

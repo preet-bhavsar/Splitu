@@ -26,9 +26,9 @@ export function buildUpiUri(params: {
   if (!Number.isSafeInteger(params.amountMinor) || params.amountMinor <= 0) {
     throw new Error('Amount must be greater than zero');
   }
-  const safeName = params.payeeName.trim().slice(0, 50) || 'Splitu User';
+  const safeName = params.payeeName.trim().slice(0, 50) || 'Paymigo User';
   const amount = paiseToPlainDecimal(params.amountMinor);
-  const safeNote = (params.note ?? 'Splitu Settlement')
+  const safeNote = (params.note ?? 'Paymigo Settlement')
     .replace(/[^\w\s\-.,()]/g, '')
     .trim()
     .slice(0, 50);

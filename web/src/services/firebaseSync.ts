@@ -42,7 +42,7 @@ export function useFirebaseRealtimeSync() {
       try {
         profile = await ensureUserProfile({
           uid: fbUser.uid,
-          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Splitu Member',
+          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Paymigo Member',
           email: fbUser.email || '',
           photoURL: fbUser.photoURL ?? null,
         });
@@ -51,11 +51,11 @@ export function useFirebaseRealtimeSync() {
         profile = {
           id: fbUser.uid,
           uid: fbUser.uid,
-          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Splitu Member',
+          name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Paymigo Member',
           email: fbUser.email || '',
           photoURL: fbUser.photoURL ?? null,
           currency: 'INR',
-          avatarColor: '#059669',
+          avatarColor: '#FF7A00',
           createdAt: new Date().toISOString(),
         };
       }
@@ -117,7 +117,7 @@ export function useFirebaseRealtimeSync() {
                 email: m.email || '',
                 upiId: m.upiId,
                 currency: 'INR',
-                avatarColor: m.avatarColor || '#059669',
+                avatarColor: m.avatarColor || '#FF7A00',
                 createdAt: m.joinedAt,
               });
             }

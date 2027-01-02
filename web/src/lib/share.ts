@@ -37,13 +37,13 @@ export async function copyToClipboard(text: string): Promise<boolean> {
 }
 
 export function buildWhatsAppShareUrl(groupName: string, inviteUrl: string): string {
-  const msg = `Join "${groupName}" on Splitu to track and split our shared expenses easily!\n\nAccept invite: ${inviteUrl}`;
+  const msg = `Join "${groupName}" on Paymigo to track and split our shared expenses easily!\n\nAccept invite: ${inviteUrl}`;
   return `https://wa.me/?text=${encodeURIComponent(msg)}`;
 }
 
 export function buildEmailShareUrl(groupName: string, inviteUrl: string): string {
-  const subject = `Join "${groupName}" on Splitu`;
-  const body = `Hi!\n\nI invited you to join our shared expense group "${groupName}" on Splitu.\n\nClick the link below to join:\n${inviteUrl}\n\n— Split bills, not friendships.`;
+  const subject = `Join "${groupName}" on Paymigo`;
+  const body = `Hi!\n\nI invited you to join our shared expense group "${groupName}" on Paymigo.\n\nClick the link below to join:\n${inviteUrl}\n\n— Split smart. Pay together.`;
   return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -51,8 +51,8 @@ export async function shareNativeOrCopy(groupName: string, inviteUrl: string): P
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
       await navigator.share({
-        title: `Join "${groupName}" on Splitu`,
-        text: `Join our shared expense group "${groupName}" on Splitu!`,
+        title: `Join "${groupName}" on Paymigo`,
+        text: `Join our shared expense group "${groupName}" on Paymigo!`,
         url: inviteUrl,
       });
       return 'shared';

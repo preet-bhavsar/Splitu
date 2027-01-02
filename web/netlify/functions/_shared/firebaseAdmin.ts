@@ -142,6 +142,13 @@ function readServiceAccount(): ServiceAccount {
     }
   }
 
+  const isProdNetlify = Boolean(process.env.NETLIFY) && process.env.NETLIFY_LOCAL !== 'true';
+  if (isProdNetlify) {
+    throw new ServerConfigError(
+      'Firebase Admin is not configured on Netlify. Add FIREBASE_SERVICE_ACCOUNT_KEY (or FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, and FIREBASE_PRIVATE_KEY) in Netlify Site configuration → Environment variables, then redeploy. Local serviceAccountKey.json and web/.env.local are Git-ignored and not uploaded to production.',
+    );
+  }
+
   throw new ServerConfigError(
     'Firebase Admin is not configured. Set FIREBASE_SERVICE_ACCOUNT_KEY (or FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY) in Netlify environment variables, or set FIREBASE_SERVICE_ACCOUNT_KEY_PATH=../serviceAccountKey.json in web/.env.local for local development.',
   );

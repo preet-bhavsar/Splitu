@@ -32,10 +32,10 @@ const queryClient = new QueryClient({
 
 function AuthLoadingScreen() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC]">
+    <div className="flex min-h-screen items-center justify-center bg-[#0B0B0D]">
       <div className="text-center">
-        <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
-        <p className="mt-3 text-sm font-medium text-slate-500">Checking your session…</p>
+        <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#FF7A00] border-t-transparent" />
+        <p className="mt-3 text-sm font-medium text-[#A1A1AA]">Loading Paymigo…</p>
       </div>
     </div>
   );

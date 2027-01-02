@@ -88,7 +88,7 @@ export function JoinInvitePage() {
   }[preview?.status ?? 'invalid'];
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-10">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0B0D] px-4 py-10">
       <Link to="/" className="mb-8">
         <BrandLogo size="lg" showTagline />
       </Link>
@@ -96,19 +96,19 @@ export function JoinInvitePage() {
       <Card className="w-full max-w-md p-6 sm:p-8 text-center">
         {loading ? (
           <div className="py-8">
-            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
-            <p className="mt-4 text-sm font-medium text-slate-500">Verifying invitation…</p>
+            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#FF7A00]/50 border-t-transparent" />
+            <p className="mt-4 text-sm font-medium text-[#A1A1AA]">Verifying invitation…</p>
           </div>
         ) : !preview || ['invalid', 'expired', 'revoked', 'exhausted'].includes(preview.status) ? (
           <div className="space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F04438]/10 text-[#F04438]">
               <statusMeta.icon size={28} />
             </div>
             <Badge tone={statusMeta.tone}>{statusMeta.label}</Badge>
-            <h1 className="text-xl font-extrabold text-slate-900">
+            <h1 className="text-xl font-extrabold text-white">
               {preview?.group_name ? preview.group_name : 'Invitation unavailable'}
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#A1A1AA] leading-relaxed">
               {preview?.message ??
                 (preview?.status === 'expired'
                   ? 'This invitation link has expired. Ask a group admin for a new link.'
@@ -119,39 +119,39 @@ export function JoinInvitePage() {
                       : 'This invitation link is invalid or no longer exists.')}
             </p>
             <Link to={isAuthenticated ? '/dashboard' : '/'} className="block pt-2">
-              <Button className="w-full">{isAuthenticated ? 'Go to Dashboard' : 'Back to Splitu'}</Button>
+              <Button className="w-full">{isAuthenticated ? 'Go to Dashboard' : 'Back to Paymigo'}</Button>
             </Link>
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF7A00]/15 text-[#FF7A00]">
               <Users size={28} />
             </div>
             <Badge tone={statusMeta.tone}>{statusMeta.label}</Badge>
 
             <div>
-              <p className="text-xs font-semibold text-slate-500">
-                <strong className="text-slate-800">{preview.inviter_name}</strong> invited you to join
+              <p className="text-xs font-semibold text-[#A1A1AA]">
+                <strong className="text-white">{preview.inviter_name}</strong> invited you to join
               </p>
-              <h1 className="mt-1 text-2xl font-extrabold text-slate-900">{preview.group_name}</h1>
+              <h1 className="mt-1 text-2xl font-extrabold text-white">{preview.group_name}</h1>
               {preview.group_description ? (
-                <p className="mt-1.5 text-sm text-slate-600">{preview.group_description}</p>
+                <p className="mt-1.5 text-sm text-[#A1A1AA]">{preview.group_description}</p>
               ) : null}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs">
+            <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#303034] bg-[#222225] p-3 text-xs">
               <div>
-                <p className="text-slate-500">Category</p>
-                <p className="mt-0.5 font-bold capitalize text-slate-900">{preview.group_type ?? 'Group'}</p>
+                <p className="text-[#A1A1AA]">Category</p>
+                <p className="mt-0.5 font-bold capitalize text-white">{preview.group_type ?? 'Group'}</p>
               </div>
               <div>
-                <p className="text-slate-500">Members</p>
-                <p className="mt-0.5 font-bold text-slate-900">{preview.member_count ?? 0}</p>
+                <p className="text-[#A1A1AA]">Members</p>
+                <p className="mt-0.5 font-bold text-white">{preview.member_count ?? 0}</p>
               </div>
               {preview.expires_at ? (
-                <div className="col-span-2 border-t border-slate-200/70 pt-2">
-                  <p className="text-slate-500">
-                    Valid until <strong className="text-slate-800">{formatDateShort(preview.expires_at)}</strong>
+                <div className="col-span-2 border-t border-[#303034] pt-2">
+                  <p className="text-[#A1A1AA]">
+                    Valid until <strong className="text-white">{formatDateShort(preview.expires_at)}</strong>
                   </p>
                 </div>
               ) : null}

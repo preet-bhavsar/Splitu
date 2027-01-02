@@ -124,7 +124,7 @@ export function GroupDetailPage() {
 
   return (
     <div>
-      <Link to="/groups" className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900">
+      <Link to="/groups" className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A1A1AA] hover:text-white">
         <ArrowLeft size={16} /> Back to Groups
       </Link>
 
@@ -152,11 +152,11 @@ export function GroupDetailPage() {
       />
 
       {/* Group Summary Hero */}
-      <Card className="mb-6 flex flex-col justify-between gap-4 bg-emerald-600 text-white border-emerald-600 sm:flex-row sm:items-center">
+      <Card className="mb-6 flex flex-col justify-between gap-4 bg-gradient-to-br from-[#24160E] via-[#171719] to-[#171719] border-[#FF7A00]/40 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-100">Your net position</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#FFB366]">Your net position</p>
           <MoneyText paise={myNet} showSign className="mt-1 block text-3xl font-extrabold text-white" />
-          <p className="mt-1 text-xs text-emerald-100">
+          <p className="mt-1 text-xs text-[#A1A1AA]">
             {myNet > 0
               ? 'Friends owe you in this group'
               : myNet < 0
@@ -165,27 +165,23 @@ export function GroupDetailPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="flex items-center gap-2 rounded-xl bg-white/15 px-3.5 py-2 text-xs font-semibold cursor-pointer">
+          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#303034] bg-[#222225] px-3.5 py-2 text-xs font-semibold text-white">
             <input
               type="checkbox"
               checked={group.simplifyDebts}
               onChange={(e) => updateGroup(group.id, { simplifyDebts: e.target.checked })}
-              className="h-4 w-4 rounded accent-white"
+              className="h-4 w-4 rounded accent-[#FF7A00]"
             />
             Smart Settlement
           </label>
-          <Button
-            variant="secondary"
-            className="bg-white text-emerald-800 hover:bg-emerald-50"
-            onClick={openInvites}
-          >
+          <Button variant="secondary" onClick={openInvites}>
             <Link2 size={15} /> Invite Link
           </Button>
         </div>
       </Card>
 
       {/* Tabs */}
-      <div ref={invitesRef} className="mb-5 flex gap-2 overflow-x-auto border-b border-slate-200 pb-3 scrollbar-thin">
+      <div ref={invitesRef} className="mb-5 flex gap-2 overflow-x-auto border-b border-[#303034] pb-3 scrollbar-thin">
         {(
           [
             ['balances', `Balances (${edges.length})`],
@@ -200,8 +196,8 @@ export function GroupDetailPage() {
             onClick={() => setTab(key)}
             className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
               tab === key
-                ? 'bg-emerald-600 text-white'
-                : 'text-slate-600 hover:bg-slate-100'
+                ? 'bg-[#FF7A00] text-[#0B0B0D] font-bold'
+                : 'text-[#A1A1AA] hover:bg-[#222225] hover:text-white'
             }`}
           >
             {label}
@@ -213,7 +209,7 @@ export function GroupDetailPage() {
       {tab === 'balances' ? (
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-3">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-white">
               {group.simplifyDebts ? 'Smart Settlement Suggestions' : 'Direct Pairwise Balances'}
             </h2>
             {edges.length === 0 ? (
@@ -228,7 +224,7 @@ export function GroupDetailPage() {
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar name={to?.name ?? 'Member'} color={to?.avatarColor} size="sm" />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-slate-900">
+                        <p className="truncate text-sm font-bold text-white">
                           {iOwe ? 'You' : (from?.name ?? 'Member')} owe{iOwe ? '' : 's'}{' '}
                           {edge.toUserId === currentUserId ? 'you' : (to?.name ?? 'Member')}
                         </p>
@@ -262,7 +258,7 @@ export function GroupDetailPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-base font-bold text-slate-900">Member Net Balances</h2>
+            <h2 className="text-base font-bold text-white">Member Net Balances</h2>
             {group.members.map((m) => {
               const u = getUser(m.userId);
               const b = detailed.get(m.userId);
@@ -272,12 +268,12 @@ export function GroupDetailPage() {
                     <Avatar name={u?.name ?? 'Member'} color={u?.avatarColor} size="sm" />
                     <div>
                       <div className="flex items-center gap-2">
-                        <p className="text-sm font-bold text-slate-900">
+                        <p className="text-sm font-bold text-white">
                           {u?.name ?? 'Member'} {m.userId === currentUserId ? '(You)' : ''}
                         </p>
                         {m.removedAt ? <Badge tone="neutral">Removed</Badge> : null}
                       </div>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#A1A1AA]">
                         Paid {formatINR(b?.paidMinor ?? 0, { compactWhole: true })} · Share{' '}
                         {formatINR(b?.owedMinor ?? 0, { compactWhole: true })}
                       </p>
@@ -301,7 +297,7 @@ export function GroupDetailPage() {
             action={<Button onClick={() => navigate(`/expenses/new?groupId=${group.id}`)}>Add Expense</Button>}
           />
         ) : (
-          <Card className="divide-y divide-slate-100 p-0">
+          <Card className="divide-y divide-[#303034] p-0">
             {groupExpenses.map((exp) => {
               const payerName =
                 exp.payers.length === 1 ? (getUser(exp.payers[0].userId)?.name ?? 'Member') : `${exp.payers.length} payers`;
@@ -309,20 +305,20 @@ export function GroupDetailPage() {
                 <Link
                   key={exp.id}
                   to={`/expenses/${exp.id}`}
-                  className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-slate-50"
+                  className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#222225]"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF7A00]/15 text-[#FF7A00]">
                       <Receipt size={18} />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-slate-900">{exp.title}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="truncate text-sm font-bold text-white">{exp.title}</p>
+                      <p className="text-xs text-[#A1A1AA]">
                         {exp.category} · Paid by {payerName} · <span className="capitalize">{exp.splitType}</span> · {formatDateShort(exp.expenseDate)}
                       </p>
                     </div>
                   </div>
-                  <MoneyText paise={exp.totalAmountMinor} className="text-sm text-slate-900" />
+                  <MoneyText paise={exp.totalAmountMinor} className="text-sm text-white" />
                 </Link>
               );
             })}
@@ -348,11 +344,11 @@ export function GroupDetailPage() {
                     <Avatar name={u?.name ?? 'Member'} color={u?.avatarColor} size="md" />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="truncate text-sm font-bold text-slate-900">{u?.name ?? 'Member'}</p>
+                        <p className="truncate text-sm font-bold text-white">{u?.name ?? 'Member'}</p>
                         <Badge tone={m.role === 'owner' ? 'emerald' : 'neutral'}>{m.role}</Badge>
                         {isRemoved ? <Badge tone="rose">Removed</Badge> : null}
                       </div>
-                      <p className="truncate text-xs text-slate-500">{u?.upiId || u?.email}</p>
+                      <p className="truncate text-xs text-[#A1A1AA]">{u?.upiId || u?.email}</p>
                     </div>
                   </div>
                   {!isRemoved && m.userId !== currentUserId ? (
@@ -360,7 +356,7 @@ export function GroupDetailPage() {
                       type="button"
                       title="Remove member (preserves history)"
                       onClick={() => setRemoveTarget({ userId: m.userId, name: u?.name ?? 'Member' })}
-                      className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                      className="rounded-lg p-2 text-[#71717A] hover:bg-[#F04438]/10 hover:text-[#F04438]"
                     >
                       <UserMinus size={17} />
                     </button>
@@ -439,7 +435,7 @@ export function GroupDetailPage() {
           toUserColor={upiTarget.color}
           defaultVpa={upiTarget.upiId}
           amountMinor={upiTarget.amount}
-          note={`Splitu ${group.name}`}
+          note={`Paymigo ${group.name}`}
         />
       ) : null}
     </div>

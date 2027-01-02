@@ -217,10 +217,10 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
   return (
     <div className="space-y-4">
       {!isFirebaseConfigured ? (
-        <Card className="flex items-start gap-3 border-amber-200 bg-amber-50/80 p-4">
-          <ShieldAlert size={18} className="mt-0.5 shrink-0 text-amber-700" />
-          <div className="text-xs leading-relaxed text-amber-900">
-            <strong>Local Mode active:</strong> Real email invitations run on Netlify Functions + Resend (<code className="rounded bg-amber-100 px-1">RESEND_API_KEY</code> env var) on the free Firebase Spark plan. Configure <code className="rounded bg-amber-100 px-1">VITE_FIREBASE_*</code> in <code className="rounded bg-amber-100 px-1">web/.env.local</code> and deploy to Netlify to enable cloud invitations.
+        <Card className="flex items-start gap-3 border-[#FF7A00]/35 bg-[#FF7A00]/10 p-4">
+          <ShieldAlert size={18} className="mt-0.5 shrink-0 text-[#FF9933]" />
+          <div className="text-xs leading-relaxed text-[#FFD0A0]">
+            <strong>Local Mode active:</strong> Real email invitations run on Netlify Functions + Resend (<code className="rounded bg-[#FF7A00]/20 px-1">RESEND_API_KEY</code> env var) on the free Firebase Spark plan. Configure <code className="rounded bg-[#FF7A00]/20 px-1">VITE_FIREBASE_*</code> in <code className="rounded bg-[#FF7A00]/20 px-1">web/.env.local</code> and deploy to Netlify to enable cloud invitations.
           </div>
         </Card>
       ) : null}
@@ -228,16 +228,16 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
       {/* Direct Email Invitation Card (Resend + Netlify Functions) */}
       <Card className="space-y-4">
         <div>
-          <h3 className="text-base font-bold text-slate-900">Invite Friend by Email</h3>
-          <p className="text-xs text-slate-500">
-            Send a secure single-use invitation email via Resend (<code className="rounded bg-slate-100 px-1">onboarding@resend.dev</code> during initial testing — registered Resend email only).
+          <h3 className="text-base font-bold text-white">Invite Friend by Email</h3>
+          <p className="text-xs text-[#A1A1AA]">
+            Send a secure single-use invitation email via Resend (<code className="rounded bg-[#222225] px-1">onboarding@resend.dev</code> during initial testing — registered Resend email only).
           </p>
         </div>
 
         <form onSubmit={(e) => void handleSendInviteEmail(e)} className="space-y-3" noValidate>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_160px_auto] sm:items-end">
             <div>
-              <label htmlFor="invite-friend-email" className="mb-1 block text-xs font-semibold text-slate-600">
+              <label htmlFor="invite-friend-email" className="mb-1 block text-xs font-semibold text-[#A1A1AA]">
                 Friend&apos;s email address
               </label>
               <Input
@@ -256,7 +256,7 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
             </div>
 
             <div>
-              <label htmlFor="invite-email-ttl" className="mb-1 block text-xs font-semibold text-slate-600">
+              <label htmlFor="invite-email-ttl" className="mb-1 block text-xs font-semibold text-[#A1A1AA]">
                 Expires in
               </label>
               <Select
@@ -286,14 +286,14 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
               role={emailFeedback.type === 'error' ? 'alert' : 'status'}
               className={
                 emailFeedback.type === 'success'
-                  ? 'flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800'
-                  : 'flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800'
+                  ? 'flex items-start gap-2 rounded-xl border border-[#FF7A00]/35 bg-[#FF7A00]/15 px-3.5 py-2.5 text-xs font-medium text-[#FFB366]'
+                  : 'flex items-start gap-2 rounded-xl border border-[#F04438]/35 bg-[#F04438]/10 px-3.5 py-2.5 text-xs font-medium text-[#FF8A80]'
               }
             >
               {emailFeedback.type === 'success' ? (
-                <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-emerald-600" />
+                <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#FF7A00]" />
               ) : (
-                <AlertCircle size={15} className="mt-0.5 shrink-0 text-rose-600" />
+                <AlertCircle size={15} className="mt-0.5 shrink-0 text-[#F04438]" />
               )}
               <span>{emailFeedback.message}</span>
             </div>
@@ -305,8 +305,8 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
       <Card className="space-y-4">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-base font-bold text-slate-900">Shareable Invite Links</h3>
-            <p className="text-xs text-slate-500">
+            <h3 className="text-base font-bold text-white">Shareable Invite Links</h3>
+            <p className="text-xs text-[#A1A1AA]">
               Generate cryptographically secure, expiring links. Only hashes are stored in Cloud Firestore.
             </p>
           </div>
@@ -315,9 +315,9 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 border-t border-[#303034] pt-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Link expiration</label>
+            <label className="mb-1 block text-xs font-semibold text-[#A1A1AA]">Link expiration</label>
             <Select value={String(ttlHours)} onChange={(e) => setTtlHours(Number(e.target.value))}>
               <option value="24">24 hours</option>
               <option value="168">7 days (Recommended)</option>
@@ -325,7 +325,7 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
             </Select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-600">Maximum uses</label>
+            <label className="mb-1 block text-xs font-semibold text-[#A1A1AA]">Maximum uses</label>
             <Select value={String(maxUses)} onChange={(e) => setMaxUses(Number(e.target.value))}>
               <option value="1">1 use (single friend)</option>
               <option value="10">10 uses</option>
@@ -338,9 +338,9 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
 
       {/* Highlighted freshly generated shareable URL */}
       {latestGeneratedUrl ? (
-        <Card className="space-y-3 border-emerald-200 bg-emerald-50/70">
+        <Card className="space-y-3 border-[#FF7A00]/35 bg-[#FF7A00]/10">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#FFB366]">
               {latestGeneratedUrl.emailSubmitted
                 ? `Email Submitted to Resend for ${latestGeneratedUrl.invitedEmail}`
                 : 'Ready to Share'}
@@ -354,7 +354,7 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
               readOnly
               value={latestGeneratedUrl.url}
               onFocus={(e) => e.currentTarget.select()}
-              className="h-10 min-w-0 flex-1 rounded-xl border border-emerald-200 bg-white px-3 text-xs font-semibold text-slate-800"
+              className="h-10 min-w-0 flex-1 rounded-xl border border-[#FF7A00]/35 bg-[#171719] px-3 text-xs font-semibold text-white"
             />
             <Button
               size="sm"
@@ -376,7 +376,7 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
             </a>
             <a
               href={buildEmailShareUrl(group.name, latestGeneratedUrl.url)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-bold text-slate-800 hover:bg-slate-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#303034] bg-[#171719] px-3.5 text-xs font-bold text-white hover:bg-[#222225]"
             >
               <Mail size={14} /> Share via Email
             </a>
@@ -389,7 +389,7 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
 
       {/* Invitations List */}
       {loading ? (
-        <Card className="py-10 text-center text-sm text-slate-500">Loading invitations…</Card>
+        <Card className="py-10 text-center text-sm text-[#A1A1AA]">Loading invitations…</Card>
       ) : invitations.length === 0 ? (
         <EmptyState
           icon={<Link2 size={24} />}
@@ -435,11 +435,11 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
                       {inv.invitedEmail ? (
                         <Badge tone="sky">For {inv.invitedEmail}</Badge>
                       ) : null}
-                      <span className="text-xs font-semibold text-slate-600">
+                      <span className="text-xs font-semibold text-[#A1A1AA]">
                         Uses: {inv.useCount} / {inv.maxUses}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-500">
+                    <p className="mt-1.5 text-xs text-[#A1A1AA]">
                       Created {formatDateShort(inv.createdAt)} · Expires {formatDateShort(inv.expiresAt)}
                       {inv.sentAt ? ` · Submitted ${formatDateShort(inv.sentAt)}` : ''}
                       {inv.deliveredAt ? ` · Delivered ${formatDateShort(inv.deliveredAt)}` : ''}
@@ -447,14 +447,14 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
                       {inv.revokedAt ? ` · Revoked ${formatDateShort(inv.revokedAt)}` : ''}
                     </p>
                     {inv.emailStatus === 'failed' && inv.emailError ? (
-                      <p className="mt-1 text-xs font-medium text-rose-600">
+                      <p className="mt-1 text-xs font-medium text-[#F04438]">
                         Delivery error: {inv.emailError}
                       </p>
                     ) : null}
                     {shareUrl ? (
-                      <p className="mt-1 truncate text-xs font-medium text-emerald-700">{shareUrl}</p>
+                      <p className="mt-1 truncate text-xs font-medium text-[#FF9933]">{shareUrl}</p>
                     ) : st === 'active' ? (
-                      <p className="mt-1 text-xs italic text-slate-400">
+                      <p className="mt-1 text-xs italic text-[#71717A]">
                         Link hidden for security after session ended — generate a new link to share.
                       </p>
                     ) : null}
@@ -465,7 +465,7 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
                       size="sm"
                       variant="outline"
                       onClick={() => setRevokeTargetId(inv.id)}
-                      className="self-start text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                      className="self-start text-[#F04438] hover:bg-[#F04438]/10 hover:text-[#FF6B60]"
                     >
                       <Trash2 size={14} /> Revoke
                     </Button>
@@ -473,7 +473,7 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
                 </div>
 
                 {st === 'active' && shareUrl ? (
-                  <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                  <div className="flex flex-wrap gap-2 border-t border-[#303034] pt-3">
                     <Button size="sm" variant="secondary" onClick={() => void handleCopy(inv.id, shareUrl)}>
                       {copiedId === inv.id ? <Check size={14} /> : <Copy size={14} />}
                       {copiedId === inv.id ? 'Copied' : 'Copy Link'}
@@ -482,13 +482,13 @@ export function GroupInvitesPanel({ group }: { group: Group }) {
                       href={buildWhatsAppShareUrl(group.name, shareUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#303034] bg-[#171719] px-3 text-xs font-semibold text-white hover:bg-[#222225]"
                     >
                       <MessageCircle size={14} className="text-[#25D366]" /> WhatsApp
                     </a>
                     <a
                       href={buildEmailShareUrl(group.name, shareUrl)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#303034] bg-[#171719] px-3 text-xs font-semibold text-white hover:bg-[#222225]"
                     >
                       <Mail size={14} /> Email
                     </a>

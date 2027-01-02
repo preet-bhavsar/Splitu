@@ -31,7 +31,7 @@ export function ProfilePage() {
   const watchedUpi = watch('upiId');
   const qrUri = useMemo(() => {
     if (!watchedUpi || !isValidUpiId(watchedUpi)) return null;
-    return `upi://pay?pa=${encodeURIComponent(watchedUpi.trim())}&pn=${encodeURIComponent(user?.name ?? 'Splitu User')}&cu=INR`;
+    return `upi://pay?pa=${encodeURIComponent(watchedUpi.trim())}&pn=${encodeURIComponent(user?.name ?? 'Paymigo User')}&cu=INR`;
   }, [watchedUpi, user?.name]);
 
   const onSubmit = (values: FormValues) => {
@@ -51,8 +51,8 @@ export function ProfilePage() {
           <div className="mb-6 flex items-center gap-4">
             <Avatar name={user?.name ?? 'User'} color={user?.avatarColor} size="lg" />
             <div>
-              <h2 className="text-lg font-extrabold text-slate-900">{user?.name}</h2>
-              <p className="text-sm text-slate-500">{user?.email}</p>
+              <h2 className="text-lg font-extrabold text-white">{user?.name}</h2>
+              <p className="text-sm text-[#A1A1AA]">{user?.email}</p>
             </div>
           </div>
 
@@ -77,18 +77,18 @@ export function ProfilePage() {
         </Card>
 
         <Card className="flex flex-col items-center justify-center text-center p-6">
-          <h3 className="text-sm font-bold text-slate-900">Your Personal UPI QR</h3>
-          <p className="mt-1 text-xs text-slate-500">Friends can scan this to pay you directly.</p>
+          <h3 className="text-sm font-bold text-white">Your Personal UPI QR</h3>
+          <p className="mt-1 text-xs text-[#A1A1AA]">Friends can scan this to pay you directly.</p>
           {qrUri ? (
-            <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="mt-5 rounded-2xl bg-white p-4 shadow-sm">
               <QRCodeSVG value={qrUri} size={156} />
             </div>
           ) : (
-            <div className="mt-5 flex h-40 w-40 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-3 text-xs text-slate-500">
+            <div className="mt-5 flex h-40 w-40 items-center justify-center rounded-2xl border border-dashed border-[#404047] bg-[#222225] px-3 text-xs text-[#A1A1AA]">
               Add a valid UPI ID to preview your QR code
             </div>
           )}
-          <p className="mt-4 text-xs font-semibold text-emerald-700">{watchedUpi || 'No UPI ID set'}</p>
+          <p className="mt-4 text-xs font-semibold text-[#FF9933]">{watchedUpi || 'No UPI ID set'}</p>
         </Card>
       </div>
     </div>

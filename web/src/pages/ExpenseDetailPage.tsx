@@ -30,7 +30,7 @@ export function ExpenseDetailPage() {
     <div className="mx-auto max-w-3xl">
       <Link
         to={group ? `/groups/${group.id}` : '/history'}
-        className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900"
+        className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A1A1AA] hover:text-white"
       >
         <ArrowLeft size={16} /> Back to {group?.name ?? 'History'}
       </Link>
@@ -50,17 +50,17 @@ export function ExpenseDetailPage() {
         }
       />
 
-      <Card className="mb-6 bg-emerald-600 text-white border-emerald-600">
+      <Card className="mb-6 bg-gradient-to-br from-[#24160E] via-[#171719] to-[#171719] border-[#FF7A00]/40">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className="bg-white/20 text-white">{expense.category}</Badge>
-          <Badge className="bg-white/20 text-white capitalize">{expense.splitType} split</Badge>
+          <Badge tone="amber">{expense.category}</Badge>
+          <Badge tone="neutral" className="capitalize">{expense.splitType} split</Badge>
         </div>
         <MoneyText paise={expense.totalAmountMinor} className="mt-3 block text-4xl font-extrabold text-white" />
       </Card>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Card>
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-500">Paid By</h2>
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-[#A1A1AA]">Paid By</h2>
           <div className="space-y-3">
             {expense.payers.map((p) => {
               const u = getUser(p.userId);
@@ -68,9 +68,9 @@ export function ExpenseDetailPage() {
                 <div key={p.userId} className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <Avatar name={u?.name ?? 'Member'} color={u?.avatarColor} size="sm" />
-                    <span className="text-sm font-semibold text-slate-900">{u?.name ?? 'Member'}</span>
+                    <span className="text-sm font-semibold text-white">{u?.name ?? 'Member'}</span>
                   </div>
-                  <MoneyText paise={p.paidAmountMinor} className="text-sm text-emerald-700" />
+                  <MoneyText paise={p.paidAmountMinor} className="text-sm text-[#FF9933]" />
                 </div>
               );
             })}
@@ -78,7 +78,7 @@ export function ExpenseDetailPage() {
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-slate-500">Individual Allocations</h2>
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-wide text-[#A1A1AA]">Individual Allocations</h2>
           <div className="space-y-3">
             {expense.splits.map((s) => {
               const u = getUser(s.userId);
@@ -87,15 +87,15 @@ export function ExpenseDetailPage() {
                   <div className="flex items-center gap-2.5">
                     <Avatar name={u?.name ?? 'Member'} color={u?.avatarColor} size="sm" />
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">{u?.name ?? 'Member'}</p>
+                      <p className="text-sm font-semibold text-white">{u?.name ?? 'Member'}</p>
                       {s.percentageBps != null ? (
-                        <p className="text-xs text-slate-500">{formatBps(s.percentageBps)}</p>
+                        <p className="text-xs text-[#A1A1AA]">{formatBps(s.percentageBps)}</p>
                       ) : s.shares ? (
-                        <p className="text-xs text-slate-500">{s.shares} share(s)</p>
+                        <p className="text-xs text-[#A1A1AA]">{s.shares} share(s)</p>
                       ) : null}
                     </div>
                   </div>
-                  <MoneyText paise={s.owedAmountMinor} className="text-sm text-slate-900" />
+                  <MoneyText paise={s.owedAmountMinor} className="text-sm text-white" />
                 </div>
               );
             })}
@@ -105,25 +105,25 @@ export function ExpenseDetailPage() {
 
       {expense.notes ? (
         <Card className="mt-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">Notes</h2>
-          <p className="text-sm text-slate-700 leading-relaxed">{expense.notes}</p>
+          <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-[#A1A1AA]">Notes</h2>
+          <p className="text-sm text-[#D4D4D8] leading-relaxed">{expense.notes}</p>
         </Card>
       ) : null}
 
       {expense.receipt ? (
         <Card className="mt-6">
-          <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">Receipt Attachment</h2>
+          <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[#A1A1AA]">Receipt Attachment</h2>
           {expense.receipt.mimeType.startsWith('image/') ? (
             <img
               src={expense.receipt.dataUrl}
               alt={expense.receipt.fileName}
-              className="max-h-96 rounded-xl border border-slate-200 object-contain"
+              className="max-h-96 rounded-xl border border-[#303034] object-contain"
             />
           ) : (
             <a
               href={expense.receipt.dataUrl}
               download={expense.receipt.fileName}
-              className="text-sm font-semibold text-emerald-600 hover:underline"
+              className="text-sm font-semibold text-[#FF7A00] hover:underline"
             >
               Download {expense.receipt.fileName}
             </a>

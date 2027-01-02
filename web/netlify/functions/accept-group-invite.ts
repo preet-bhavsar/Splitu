@@ -48,7 +48,7 @@ export const handler: Handler = async (event) => {
     const userSnap = await db.collection('users').doc(uid).get();
     const userData = userSnap.data() ?? {};
     const displayName = String(
-      userData.name ?? decoded?.name ?? decoded?.email?.split('@')[0] ?? 'Splitu Member',
+      userData.name ?? decoded?.name ?? decoded?.email?.split('@')[0] ?? 'Paymigo Member',
     );
     const email = String(userData.email ?? decoded?.email ?? '');
     const upiId = (userData.upiId as string | undefined) ?? null;

@@ -103,12 +103,12 @@ export function CreateGroupPage() {
             email: res.user.email.trim().toLowerCase(),
             name: res.user.name,
             uid: res.user.uid,
-            avatarColor: res.user.avatarColor || '#059669',
+            avatarColor: res.user.avatarColor || '#FF7A00',
             photoURL: res.user.photoURL ?? null,
             status: 'existing',
           },
         ]);
-        setMemberSuccess(`${res.user.name} is registered on Splitu and will be added to this group.`);
+        setMemberSuccess(`${res.user.name} is registered on Paymigo and will be added to this group.`);
       } else {
         setPendingMembers((prev) => [
           ...prev,
@@ -120,7 +120,7 @@ export function CreateGroupPage() {
           },
         ]);
         setMemberSuccess(
-          `No Splitu account found for ${email} — a pending invitation link will be created instead.`,
+          `No Paymigo account found for ${email} — a pending invitation link will be created instead.`,
         );
       }
       setEmailInput('');
@@ -228,7 +228,7 @@ export function CreateGroupPage() {
     <div className="mx-auto max-w-2xl">
       <Link
         to="/groups"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A1A1AA] hover:text-white"
       >
         <ArrowLeft size={16} /> Back to Groups
       </Link>
@@ -270,7 +270,7 @@ export function CreateGroupPage() {
               <div className="relative flex-1">
                 <Mail
                   size={16}
-                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]"
                 />
                 <Input
                   type="email"
@@ -303,27 +303,27 @@ export function CreateGroupPage() {
             </div>
 
             {memberError ? (
-              <p className="mt-1.5 text-xs font-medium text-rose-600" role="alert">
+              <p className="mt-1.5 text-xs font-medium text-[#F04438]" role="alert">
                 {memberError}
               </p>
             ) : null}
 
             {memberSuccess ? (
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-emerald-700" role="status">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#FF9933]" role="status">
                 <CheckCircle2 size={14} /> {memberSuccess}
               </p>
             ) : null}
 
             {/* Added Members List */}
             {pendingMembers.length > 0 ? (
-              <div className="mt-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <div className="mt-3 space-y-2 rounded-xl border border-[#303034] bg-[#222225]/70 p-3">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#A1A1AA]">
                   Selected Members ({pendingMembers.length})
                 </p>
                 {pendingMembers.map((member) => (
                   <div
                     key={member.email}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white px-3 py-2.5"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#303034] bg-[#171719] px-3 py-2.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar
@@ -333,11 +333,11 @@ export function CreateGroupPage() {
                         size="sm"
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900">
+                        <p className="truncate text-sm font-semibold text-white">
                           {member.status === 'existing' ? member.name : member.email}
                         </p>
                         {member.status === 'existing' ? (
-                          <p className="truncate text-xs text-slate-500">{member.email}</p>
+                          <p className="truncate text-xs text-[#A1A1AA]">{member.email}</p>
                         ) : null}
                       </div>
                     </div>
@@ -350,7 +350,7 @@ export function CreateGroupPage() {
                         type="button"
                         onClick={() => handleRemoveMember(member.email)}
                         aria-label={`Remove ${member.email}`}
-                        className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                        className="rounded-lg p-1.5 text-[#71717A] transition-colors hover:bg-[#F04438]/10 hover:text-[#F04438]"
                       >
                         <X size={16} />
                       </button>
@@ -361,15 +361,15 @@ export function CreateGroupPage() {
             ) : null}
           </Field>
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#303034] bg-[#222225] p-4">
             <input
               type="checkbox"
               {...register('simplifyDebts')}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 h-4 w-4 rounded border-[#404047] text-[#FF7A00] focus:ring-[#FF7A00]"
             />
             <div>
-              <p className="text-sm font-bold text-slate-900">Enable Smart Settlement</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm font-bold text-white">Enable Smart Settlement</p>
+              <p className="text-xs text-[#A1A1AA]">
                 Automatically simplifies debt chains to minimize transfers while preserving exact balances.
               </p>
             </div>

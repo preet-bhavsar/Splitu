@@ -42,12 +42,12 @@ export function HistoryPage() {
       />
 
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex rounded-xl bg-slate-100 p-1 w-fit">
+        <div className="flex rounded-xl bg-[#222225] p-1 w-fit">
           <button
             type="button"
             onClick={() => setView('expenses')}
             className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${
-              view === 'expenses' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'
+              view === 'expenses' ? 'bg-[#171719] text-[#FF9933] shadow-sm' : 'text-[#A1A1AA]'
             }`}
           >
             Expenses ({filteredExpenses.length})
@@ -56,7 +56,7 @@ export function HistoryPage() {
             type="button"
             onClick={() => setView('audit')}
             className={`rounded-lg px-4 py-1.5 text-sm font-semibold ${
-              view === 'audit' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'
+              view === 'audit' ? 'bg-[#171719] text-[#FF9933] shadow-sm' : 'text-[#A1A1AA]'
             }`}
           >
             Audit Log ({filteredLogs.length})
@@ -64,7 +64,7 @@ export function HistoryPage() {
         </div>
 
         <div className="relative w-full sm:max-w-xs">
-          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -81,7 +81,7 @@ export function HistoryPage() {
           <Card className="overflow-hidden p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500">
+                <thead className="border-b border-[#303034] bg-[#222225] text-xs font-bold uppercase tracking-wide text-[#A1A1AA]">
                   <tr>
                     <th className="px-5 py-3">Expense</th>
                     <th className="px-5 py-3">Group</th>
@@ -91,23 +91,23 @@ export function HistoryPage() {
                     <th className="px-5 py-3 text-right">Amount</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#303034]">
                   {filteredExpenses.map((e) => (
-                    <tr key={e.id} className="hover:bg-slate-50/70">
+                    <tr key={e.id} className="hover:bg-[#222225]/70">
                       <td className="px-5 py-3.5">
-                        <Link to={`/expenses/${e.id}`} className="font-bold text-slate-900 hover:text-emerald-600">
+                        <Link to={`/expenses/${e.id}`} className="font-bold text-white hover:text-[#FF7A00]">
                           {e.title}
                         </Link>
-                        <p className="text-xs text-slate-500">{e.category}</p>
+                        <p className="text-xs text-[#A1A1AA]">{e.category}</p>
                       </td>
-                      <td className="px-5 py-3.5 text-slate-600">{groupName(e.groupId)}</td>
-                      <td className="px-5 py-3.5 text-slate-600">
+                      <td className="px-5 py-3.5 text-[#A1A1AA]">{groupName(e.groupId)}</td>
+                      <td className="px-5 py-3.5 text-[#A1A1AA]">
                         {e.payers.length === 1 ? userName(e.payers[0].userId) : `${e.payers.length} payers`}
                       </td>
                       <td className="px-5 py-3.5">
                         <Badge tone="neutral" className="capitalize">{e.splitType}</Badge>
                       </td>
-                      <td className="px-5 py-3.5 text-slate-500 whitespace-nowrap">{formatDateShort(e.expenseDate)}</td>
+                      <td className="px-5 py-3.5 text-[#A1A1AA] whitespace-nowrap">{formatDateShort(e.expenseDate)}</td>
                       <td className="px-5 py-3.5 text-right">
                         <MoneyText paise={e.totalAmountMinor} />
                       </td>
@@ -119,7 +119,7 @@ export function HistoryPage() {
           </Card>
         )
       ) : (
-        <Card className="divide-y divide-slate-100 p-0">
+        <Card className="divide-y divide-[#303034] p-0">
           {filteredLogs.map((log) => {
             const Icon =
               log.entityType === 'expense'
@@ -130,17 +130,17 @@ export function HistoryPage() {
             return (
               <div key={log.id} className="flex items-center justify-between gap-4 px-5 py-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#222225] text-[#A1A1AA]">
                     <Icon size={16} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900">{log.summary}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-sm font-semibold text-white">{log.summary}</p>
+                    <p className="text-xs text-[#A1A1AA]">
                       {groupName(log.groupId)} · {formatDateShort(log.createdAt)} · <span className="capitalize">{log.action}</span>
                     </p>
                   </div>
                 </div>
-                {log.amountMinor ? <MoneyText paise={log.amountMinor} className="text-sm text-slate-700" /> : null}
+                {log.amountMinor ? <MoneyText paise={log.amountMinor} className="text-sm text-[#D4D4D8]" /> : null}
               </div>
             );
           })}

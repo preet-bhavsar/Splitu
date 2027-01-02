@@ -43,7 +43,8 @@ export function AppShell() {
   const profile = useAppStore((s) => s.users.find((u) => u.id === currentUserId));
   const unreadCount = useAppStore((s) => s.notifications.filter((n) => !n.readAt).length);
 
-  const displayName = profile?.name || authUser?.displayName || authUser?.email?.split('@')[0] || 'Account';
+  const displayName =
+    profile?.name || authUser?.displayName || authUser?.email?.split('@')[0] || 'Account';
   const displayEmail = profile?.email || authUser?.email || '';
 
   const handleLogout = async () => {
@@ -61,10 +62,10 @@ export function AppShell() {
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors',
+                'flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-150',
                 isActive
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                  ? 'bg-[#FF7A00]/15 text-[#FF9933] ring-1 ring-inset ring-[#FF7A00]/25'
+                  : 'text-[#A1A1AA] hover:bg-[#222225] hover:text-white',
               )
             }
           >
@@ -73,7 +74,7 @@ export function AppShell() {
               {label}
             </span>
             {to === '/notifications' && unreadCount > 0 ? (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1.5 text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F04438] px-1.5 text-[11px] font-bold text-white">
                 {unreadCount}
               </span>
             ) : null}
@@ -81,7 +82,7 @@ export function AppShell() {
         ))}
       </div>
 
-      <div className="my-4 border-t border-slate-200/80" />
+      <div className="my-4 border-t border-[#303034]" />
 
       <div className="space-y-1">
         {SECONDARY_ITEMS.map(({ to, label, icon: Icon }) => (
@@ -91,10 +92,10 @@ export function AppShell() {
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors',
+                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-150',
                 isActive
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                  ? 'bg-[#FF7A00]/15 text-[#FF9933] ring-1 ring-inset ring-[#FF7A00]/25'
+                  : 'text-[#A1A1AA] hover:bg-[#222225] hover:text-white',
               )
             }
           >
@@ -107,9 +108,9 @@ export function AppShell() {
   );
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen overflow-x-hidden bg-[#0B0B0D] text-white">
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200/80 bg-white px-4 py-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[#303034] bg-[#111113] px-4 py-5 lg:flex">
         <Link to="/dashboard" className="mb-6 px-2">
           <BrandLogo showTagline />
         </Link>
@@ -119,15 +120,15 @@ export function AppShell() {
           className="mb-5 w-full justify-center"
           size="md"
         >
-          <Plus size={18} />
+          <Plus size={18} strokeWidth={2.5} />
           Add Expense
         </Button>
 
         <nav className="flex-1 overflow-y-auto scrollbar-thin">{renderLinks()}</nav>
 
-        <div className="mt-4 border-t border-slate-200/80 pt-4">
+        <div className="mt-4 border-t border-[#303034] pt-4">
           <div className="flex items-center justify-between gap-2 px-1">
-            <Link to="/profile" className="flex min-w-0 items-center gap-2.5">
+            <Link to="/profile" className="flex min-w-0 items-center gap-2.5 group">
               <Avatar
                 name={displayName}
                 color={profile?.avatarColor}
@@ -135,15 +136,18 @@ export function AppShell() {
                 size="sm"
               />
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-slate-900">{displayName}</p>
-                <p className="truncate text-xs text-slate-500">{displayEmail}</p>
+                <p className="truncate text-sm font-bold text-white transition-colors group-hover:text-[#FF7A00]">
+                  {displayName}
+                </p>
+                <p className="truncate text-xs text-[#A1A1AA]">{displayEmail}</p>
               </div>
             </Link>
             <button
               type="button"
               onClick={() => void handleLogout()}
               title="Log out"
-              className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+              aria-label="Log out"
+              className="rounded-lg p-2 text-[#A1A1AA] transition-colors hover:bg-[#F04438]/15 hover:text-[#F04438]"
             >
               <LogOut size={16} />
             </button>
@@ -152,12 +156,12 @@ export function AppShell() {
       </aside>
 
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#303034] bg-[#0B0B0D]/90 px-4 backdrop-blur lg:hidden">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            className="rounded-lg p-2 text-[#A1A1AA] hover:bg-[#222225] hover:text-white"
             aria-label="Open menu"
           >
             <Menu size={20} />
@@ -170,16 +174,16 @@ export function AppShell() {
         <div className="flex items-center gap-2">
           <Link
             to="/notifications"
-            className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            className="relative rounded-lg p-2 text-[#A1A1AA] hover:bg-[#222225] hover:text-white"
             aria-label="Notifications"
           >
             <Bell size={20} />
             {unreadCount > 0 ? (
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-600" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#F04438]" />
             ) : null}
           </Link>
           <Button size="sm" onClick={() => navigate('/expenses/new')}>
-            <Plus size={15} />
+            <Plus size={15} strokeWidth={2.5} />
             Add
           </Button>
         </div>
@@ -188,14 +192,15 @@ export function AppShell() {
       {/* Mobile Drawer */}
       {mobileMenuOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-slate-900/40" onClick={() => setMobileMenuOpen(false)} />
-          <div className="relative z-10 flex w-72 max-w-[85vw] flex-col bg-white p-4 shadow-elevated">
+          <div className="fixed inset-0 bg-black/75 backdrop-blur-[2px]" onClick={() => setMobileMenuOpen(false)} />
+          <div className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-[#303034] bg-[#111113] p-4 shadow-elevated">
             <div className="mb-5 flex items-center justify-between px-1">
               <BrandLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+                className="rounded-lg p-1.5 text-[#A1A1AA] hover:bg-[#222225] hover:text-white"
+                aria-label="Close menu"
               >
                 <X size={20} />
               </button>
@@ -203,8 +208,8 @@ export function AppShell() {
             <div className="flex-1 overflow-y-auto">{renderLinks(() => setMobileMenuOpen(false))}</div>
             <button
               type="button"
-              onClick={handleLogout}
-              className="mt-4 flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-50"
+              onClick={() => void handleLogout()}
+              className="mt-4 flex items-center gap-2.5 rounded-xl border border-[#303034] bg-[#171719] px-3 py-2.5 text-sm font-semibold text-[#F04438] hover:bg-[#F04438]/15"
             >
               <LogOut size={16} />
               Log out
@@ -221,7 +226,7 @@ export function AppShell() {
       </main>
 
       {/* Mobile Bottom Nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200/80 bg-white/95 py-2 backdrop-blur lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#303034] bg-[#0B0B0D]/95 py-2 backdrop-blur lg:hidden">
         {[
           { to: '/dashboard', label: 'Home', icon: LayoutDashboard },
           { to: '/groups', label: 'Groups', icon: Users },
@@ -234,8 +239,8 @@ export function AppShell() {
             to={to}
             className={({ isActive }) =>
               cn(
-                'flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-semibold',
-                isActive ? 'text-emerald-600' : 'text-slate-500',
+                'flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-semibold transition-colors',
+                isActive ? 'text-[#FF7A00]' : 'text-[#A1A1AA] hover:text-white',
               )
             }
           >

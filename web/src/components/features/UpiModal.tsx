@@ -16,7 +16,7 @@ export function UpiModal({
   toUserColor,
   defaultVpa = '',
   amountMinor,
-  note = 'Splitu Settlement',
+  note = 'Paymigo Settlement',
 }: {
   open: boolean;
   onClose: () => void;
@@ -35,7 +35,7 @@ export function UpiModal({
   const [vpa, setVpa] = useState(defaultVpa);
   const [utr, setUtr] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [upiRef] = useState(() => generateUpiRef('SPL'));
+  const [upiRef] = useState(() => generateUpiRef('PMG'));
 
   const valid = isValidUpiId(vpa);
   const upiUri = useMemo(() => {
@@ -56,10 +56,10 @@ export function UpiModal({
 
   const handleShare = async () => {
     if (!upiUri) return;
-    const text = `Payment request via Splitu\nPay ${toUserName}: ${formatINR(amountMinor)}\nUPI ID: ${vpa}\nLink: ${upiUri}`;
+    const text = `Payment request via Paymigo\nPay ${toUserName}: ${formatINR(amountMinor)}\nUPI ID: ${vpa}\nLink: ${upiUri}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Splitu UPI Payment Request', text });
+        await navigator.share({ title: 'Paymigo UPI Payment Request', text });
         return;
       } catch {
         // Fallback to copy
@@ -85,18 +85,18 @@ export function UpiModal({
   return (
     <Modal open={open} onClose={onClose} title="Pay via UPI" maxWidth="max-w-md">
       <div className="space-y-4">
-        <div className="flex flex-col items-center rounded-2xl border border-slate-100 bg-slate-50 p-5 text-center">
+        <div className="flex flex-col items-center rounded-2xl border border-[#303034] bg-[#222225] p-5 text-center">
           <Avatar name={toUserName} color={toUserColor} size="md" />
-          <p className="mt-2 text-sm font-bold text-slate-900">{toUserName}</p>
-          <MoneyText paise={amountMinor} className="mt-1 text-2xl font-extrabold text-slate-900" />
+          <p className="mt-2 text-sm font-bold text-white">{toUserName}</p>
+          <MoneyText paise={amountMinor} className="mt-1 text-2xl font-extrabold text-white" />
           {upiUri ? (
-            <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div className="mt-4 rounded-2xl bg-white p-3 shadow-sm">
               <QRCodeSVG value={upiUri} size={156} />
             </div>
           ) : (
-            <div className="mt-3 flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
-              <ShieldAlert size={15} className="shrink-0" />
-              Enter a valid UPI ID below to generate QR & payment link.
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#FF7A00]/30 bg-[#FF7A00]/10 px-3 py-2 text-xs text-[#FFB366]">
+              <ShieldAlert size={15} className="shrink-0 text-[#FF7A00]" />
+              Enter a valid UPI ID below to generate QR &amp; payment link.
             </div>
           )}
         </div>
@@ -140,16 +140,16 @@ export function UpiModal({
         {upiUri ? (
           <a
             href={upiUri}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#FF7A00] text-sm font-bold text-[#0B0B0D] transition-colors hover:bg-[#FF8C1A]"
           >
             <ExternalLink size={16} />
             Open UPI App
           </a>
         ) : null}
 
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-2.5">
-          <p className="text-xs font-medium text-slate-600 leading-relaxed">
-            <strong>Manual confirmation:</strong> Opening a UPI app does not verify payment automatically. Only click below after completing the transfer so {toUserName} can confirm receipt.
+        <div className="space-y-2.5 rounded-xl border border-[#303034] bg-[#222225] p-3.5">
+          <p className="text-xs leading-relaxed text-[#A1A1AA]">
+            <strong className="text-white">Manual confirmation:</strong> Opening a UPI app does not verify payment automatically. Only click below after completing the transfer so {toUserName} can confirm receipt.
           </p>
           <Input
             value={utr}

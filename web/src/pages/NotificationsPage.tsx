@@ -39,19 +39,19 @@ export function NotificationsPage() {
               className="block"
             >
               <Card
-                className={`transition-colors hover:border-emerald-200 ${
-                  n.readAt ? 'bg-white' : 'border-emerald-200 bg-emerald-50/50'
+                className={`transition-colors hover:border-[#FF7A00]/50 ${
+                  n.readAt ? 'bg-[#171719]' : 'border-[#FF7A00]/35 bg-[#FF7A00]/10'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-slate-900">{n.title}</p>
+                      <p className="text-sm font-bold text-white">{n.title}</p>
                       {!n.readAt ? <Badge tone="emerald">New</Badge> : null}
                     </div>
-                    <p className="mt-1 text-sm text-slate-600">{n.body}</p>
+                    <p className="mt-1 text-sm text-[#A1A1AA]">{n.body}</p>
                   </div>
-                  <span className="shrink-0 text-xs text-slate-400">{formatRelativeTime(n.createdAt)}</span>
+                  <span className="shrink-0 text-xs text-[#71717A]">{formatRelativeTime(n.createdAt)}</span>
                 </div>
               </Card>
             </Link>

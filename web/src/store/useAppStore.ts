@@ -142,7 +142,7 @@ const EMPTY_DATA = {
   activityLogs: [] as ActivityLog[],
   notifications: [] as NotificationItem[],
 };
-const AVATAR_COLORS = ['#059669', '#0284C7', '#7C3AED', '#E11D48', '#D97706', '#0D9488'];
+const AVATAR_COLORS = ['#FF7A00', '#F04438', '#22C55E', '#E56E00', '#FB7185', '#A1A1AA'];
 
 export const useAppStore = create<AppState>()(
   persist(

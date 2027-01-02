@@ -68,22 +68,22 @@ export function BalancesPage() {
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Card>
-          <p className="text-xs font-semibold uppercase text-slate-500">You are owed</p>
-          <MoneyText paise={computed.totalOwedToMe} className="mt-1 block text-2xl font-extrabold text-emerald-600" />
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">You are owed</p>
+          <MoneyText paise={computed.totalOwedToMe} className="mt-1 block text-2xl font-extrabold text-[#22C55E]" />
         </Card>
         <Card>
-          <p className="text-xs font-semibold uppercase text-slate-500">You owe</p>
-          <MoneyText paise={computed.totalIOwe} className="mt-1 block text-2xl font-extrabold text-rose-600" />
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">You owe</p>
+          <MoneyText paise={computed.totalIOwe} className="mt-1 block text-2xl font-extrabold text-[#F04438]" />
         </Card>
-        <Card className="bg-slate-900 text-white border-slate-900">
-          <p className="text-xs font-semibold uppercase text-slate-400">Overall Net Balance</p>
+        <Card className="bg-gradient-to-br from-[#24160E] via-[#171719] to-[#171719] border-[#FF7A00]/40">
+          <p className="text-xs font-semibold uppercase text-[#FFB366]">Overall Net Balance</p>
           <MoneyText paise={computed.overallNet} showSign className="mt-1 block text-2xl font-extrabold text-white" />
         </Card>
       </div>
 
       {/* Plain-English Per-Person Summary */}
       <div className="mb-8">
-        <h2 className="mb-3 text-base font-bold text-slate-900">Who Owes Whom (Across Groups)</h2>
+        <h2 className="mb-3 text-base font-bold text-white">Who Owes Whom (Across Groups)</h2>
         {computed.perPerson.length === 0 ? (
           <EmptyState
             icon={<Scale size={24} />}
@@ -99,14 +99,14 @@ export function BalancesPage() {
                   <div className="flex items-center gap-3">
                     <Avatar name={u?.name ?? 'Member'} color={u?.avatarColor} size="md" />
                     <div>
-                      <p className="text-sm font-bold text-slate-900">
+                      <p className="text-sm font-bold text-white">
                         {net > 0
                           ? `${u?.name ?? 'Friend'} owes you ${formatINR(net)}`
                           : net < 0
                             ? `You owe ${u?.name ?? 'Friend'} ${formatINR(Math.abs(net))}`
                             : `All settled up with ${u?.name ?? 'Friend'}`}
                       </p>
-                      <p className="text-xs text-slate-500">{u?.upiId || u?.email}</p>
+                      <p className="text-xs text-[#A1A1AA]">{u?.upiId || u?.email}</p>
                     </div>
                   </div>
                   {net > 0 ? (
@@ -122,24 +122,24 @@ export function BalancesPage() {
       </div>
 
       {/* Per-Group Breakdown */}
-      <h2 className="mb-3 text-base font-bold text-slate-900">Group-Level Balances</h2>
+      <h2 className="mb-3 text-base font-bold text-white">Group-Level Balances</h2>
       <div className="space-y-4">
         {computed.perGroup.map(({ group, myNet, simplified }) => (
           <Card key={group.id}>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <Link to={`/groups/${group.id}`} className="text-base font-extrabold text-slate-900 hover:text-emerald-600">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#303034] pb-3">
+              <Link to={`/groups/${group.id}`} className="text-base font-extrabold text-white hover:text-[#FF7A00]">
                 {group.name}
               </Link>
               <div className="flex items-center gap-2">
                 <MoneyText paise={myNet} colored showSign className="text-sm" />
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-[#A1A1AA]">
                   {myNet === 0 ? 'settled' : myNet > 0 ? 'owed to you' : 'you owe'}
                 </span>
               </div>
             </div>
 
             {simplified.length === 0 ? (
-              <p className="pt-3 text-sm text-emerald-700 font-medium">You are all settled up in this group.</p>
+              <p className="pt-3 text-sm text-[#FF9933] font-medium">You are all settled up in this group.</p>
             ) : (
               <div className="mt-3 space-y-2">
                 {simplified.map((edge) => {
@@ -150,9 +150,9 @@ export function BalancesPage() {
                   return (
                     <div
                       key={`${edge.fromUserId}-${edge.toUserId}`}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#222225] px-3.5 py-2.5 text-sm"
                     >
-                      <span className="font-semibold text-slate-800">
+                      <span className="font-semibold text-white">
                         {iOwe ? 'You owe' : `${from?.name ?? 'Member'} owes`}{' '}
                         {owedToMe ? 'you' : (to?.name ?? 'Member')}{' '}
                         <MoneyText paise={edge.amountMinor} colored={iOwe || owedToMe} className="ml-1" />
@@ -206,7 +206,7 @@ export function BalancesPage() {
           toUserColor={upiModal.toColor}
           defaultVpa={upiModal.toVpa}
           amountMinor={upiModal.amount}
-          note={`Splitu ${upiModal.groupName}`}
+          note={`Paymigo ${upiModal.groupName}`}
         />
       ) : null}
     </div>

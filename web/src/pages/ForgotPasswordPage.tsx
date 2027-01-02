@@ -45,18 +45,18 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-10">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0B0D] px-4 py-10">
       <Link to="/" className="mb-8">
         <BrandLogo size="lg" />
       </Link>
       <Card className="w-full max-w-md p-7">
         {sent ? (
           <div className="flex flex-col items-center text-center">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF7A00]/15 text-[#FF7A00]">
               <MailCheck size={28} />
             </div>
-            <h1 className="text-xl font-extrabold text-slate-900">Check your email</h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <h1 className="text-xl font-extrabold text-white">Check your email</h1>
+            <p className="mt-2 text-sm text-[#A1A1AA]">
               If an account matches that email, Firebase sent a password reset link.
             </p>
             <Link to="/login" className="mt-6 w-full">
@@ -65,16 +65,16 @@ export function ForgotPasswordPage() {
           </div>
         ) : (
           <>
-            <h1 className="text-2xl font-extrabold text-slate-900">Reset password</h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <h1 className="text-2xl font-extrabold text-white">Reset password</h1>
+            <p className="mt-1 text-sm text-[#A1A1AA]">
               Enter your registered email and we will send recovery instructions.
             </p>
             {authError ? (
               <div
                 role="alert"
-                className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800"
+                className="mt-4 flex items-start gap-2 rounded-xl border border-[#F04438]/35 bg-[#F04438]/10 px-3.5 py-2.5 text-xs font-medium text-[#FF8A80]"
               >
-                <AlertCircle size={15} className="mt-0.5 shrink-0 text-rose-600" />
+                <AlertCircle size={15} className="mt-0.5 shrink-0 text-[#F04438]" />
                 <span>{authError}</span>
               </div>
             ) : null}
@@ -86,7 +86,7 @@ export function ForgotPasswordPage() {
                 Send Reset Link
               </Button>
             </form>
-            <Link to="/login" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900">
+            <Link to="/login" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A1A1AA] hover:text-white">
               <ArrowLeft size={15} /> Back to login
             </Link>
           </>

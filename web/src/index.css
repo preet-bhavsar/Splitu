@@ -2,18 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-main: #0B0B0D;
+  --bg-card: #171719;
+  --bg-surface: #222225;
+  --accent-orange: #FF7A00;
+  --accent-red: #F04438;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --border-subtle: #303034;
+  --success: #22C55E;
+}
+
 @layer base {
   html {
+    color-scheme: dark;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
   }
 
   body {
-    @apply bg-[#F8FAFC] text-[#0F172A];
+    background-color: var(--bg-main);
+    color: var(--text-primary);
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  option {
+    background-color: #171719;
+    color: #FFFFFF;
   }
 }
 
@@ -22,8 +43,14 @@
     width: 6px;
     height: 6px;
   }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgba(148, 163, 184, 0.45);
+    background-color: #303034;
     border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: #46464C;
   }
 }

@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
@@ -7,28 +8,35 @@ export default {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        emerald: {
-          50: '#ECFDF5',
-          100: '#D1FAE5',
-          200: '#A7F3D0',
-          300: '#6EE7B7',
-          400: '#34D399',
-          500: '#10B981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065F46',
-          900: '#064E3B',
+        canvas: '#0B0B0D',
+        card: '#171719',
+        surface: '#222225',
+        line: '#303034',
+        brand: {
+          DEFAULT: '#FF7A00',
+          hover: '#FF8C1A',
+          active: '#E56E00',
+          soft: 'rgba(255, 122, 0, 0.14)',
+        },
+        danger: {
+          DEFAULT: '#F04438',
+          hover: '#D92D20',
+          soft: 'rgba(240, 68, 56, 0.14)',
+        },
+        success: {
+          DEFAULT: '#22C55E',
+          soft: 'rgba(34, 197, 94, 0.14)',
         },
         ink: {
-          DEFAULT: '#0F172A',
-          muted: '#64748B',
-          subtle: '#94A3B8',
+          DEFAULT: '#FFFFFF',
+          muted: '#A1A1AA',
+          subtle: '#71717A',
         },
-        canvas: '#F8FAFC',
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06)',
-        elevated: '0 10px 30px -10px rgba(15, 23, 42, 0.14)',
+        card: '0 1px 0 0 rgba(255, 255, 255, 0.03) inset, 0 8px 28px -12px rgba(0, 0, 0, 0.65)',
+        elevated: '0 18px 44px -14px rgba(0, 0, 0, 0.85)',
+        glow: '0 8px 24px -8px rgba(255, 122, 0, 0.45)',
       },
       borderRadius: {
         card: '18px',

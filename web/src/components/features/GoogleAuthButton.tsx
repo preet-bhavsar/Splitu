@@ -59,7 +59,7 @@ export function GoogleAuthButton({
       const user = cred.user;
       await ensureUserProfile({
         uid: user.uid,
-        name: user.displayName || user.email?.split('@')[0] || 'Splitu Member',
+        name: user.displayName || user.email?.split('@')[0] || 'Paymigo Member',
         email: user.email || '',
         photoURL: user.photoURL ?? null,
       });
@@ -76,10 +76,10 @@ export function GoogleAuthButton({
       type="button"
       onClick={() => void handleGoogleSignIn()}
       disabled={disabled || loading}
-      className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 shadow-sm transition-all hover:bg-slate-50 active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#303034] bg-[#222225] px-5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:border-[#404047] hover:bg-[#2C2C31] active:bg-[#1B1B1E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0D] disabled:cursor-not-allowed disabled:opacity-50"
     >
       {loading ? (
-        <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-400 border-t-transparent" />
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#FF7A00] border-t-transparent" />
       ) : (
         <GoogleLogo />
       )}

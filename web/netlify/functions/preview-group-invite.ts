@@ -56,7 +56,7 @@ export const handler: Handler = async (event) => {
     const group = groupSnap.data()!;
     const memberIds = Array.isArray(group.memberIds) ? (group.memberIds as string[]) : [];
     const inviterSnap = await db.collection('users').doc(String(inv.createdBy)).get();
-    const inviterName = String(inviterSnap.data()?.name ?? 'A Splitu member');
+    const inviterName = String(inviterSnap.data()?.name ?? 'A Paymigo member');
 
     let status: 'valid' | 'already_member' | 'revoked' | 'expired' | 'exhausted' = 'valid';
     if (viewerUid && memberIds.includes(viewerUid)) {

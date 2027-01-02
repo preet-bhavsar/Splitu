@@ -14,7 +14,7 @@ import type {
   UserProfile,
 } from '@/types/models';
 
-const AVATAR_COLORS = ['#059669', '#0284C7', '#7C3AED', '#E11D48', '#D97706', '#0D9488'];
+const AVATAR_COLORS = ['#FF7A00', '#F04438', '#22C55E', '#E56E00', '#FB7185', '#A1A1AA'];
 
 function colorFor(uid: string): string {
   let h = 0;
@@ -46,7 +46,7 @@ export async function ensureUserProfile(params: {
   const nowIso = new Date().toISOString();
   const profile: Omit<UserProfile, 'id'> = {
     uid: params.uid,
-    name: params.name.trim() || 'Splitu Member',
+    name: params.name.trim() || 'Paymigo Member',
     email: params.email.trim().toLowerCase(),
     photoURL: params.photoURL ?? null,
     currency: 'INR',

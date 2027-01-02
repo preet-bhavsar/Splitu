@@ -17,7 +17,13 @@ import {
 import { Card, MoneyText, PageHeader } from '@/components/ui';
 import { useAppStore } from '@/store/useAppStore';
 
-const COLORS = ['#059669', '#0D9488', '#0284C7', '#6366F1', '#D97706', '#E11D48', '#8B5CF6', '#64748B'];
+const COLORS = ['#FF7A00', '#F04438', '#22C55E', '#FFB366', '#FF5C52', '#4ADE80', '#E56E00', '#A1A1AA'];
+const TOOLTIP_STYLE = {
+  backgroundColor: '#171719',
+  border: '1px solid #303034',
+  borderRadius: 12,
+  color: '#FFFFFF',
+};
 
 export function AnalyticsPage() {
   const { expenses, settlements, groups, users, currentUserId } = useAppStore();
@@ -87,39 +93,39 @@ export function AnalyticsPage() {
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Card>
-          <p className="text-xs font-semibold uppercase text-slate-500">Your Total Expense Share</p>
-          <MoneyText paise={stats.myTotalShare} className="mt-1 block text-2xl font-extrabold text-slate-900" />
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Your Total Expense Share</p>
+          <MoneyText paise={stats.myTotalShare} className="mt-1 block text-2xl font-extrabold text-white" />
         </Card>
         <Card>
-          <p className="text-xs font-semibold uppercase text-slate-500">Total Money Paid</p>
-          <MoneyText paise={stats.totalMoneyPaid} className="mt-1 block text-2xl font-extrabold text-emerald-600" />
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Total Money Paid</p>
+          <MoneyText paise={stats.totalMoneyPaid} className="mt-1 block text-2xl font-extrabold text-[#FF7A00]" />
         </Card>
         <Card>
-          <p className="text-xs font-semibold uppercase text-slate-500">Total Money Received</p>
+          <p className="text-xs font-semibold uppercase text-[#A1A1AA]">Total Money Received</p>
           <MoneyText paise={stats.totalMoneyReceived} className="mt-1 block text-2xl font-extrabold text-sky-600" />
         </Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="mb-4 text-base font-bold text-slate-900">Monthly Spending Trend</h2>
+          <h2 className="mb-4 text-base font-bold text-white">Monthly Spending Trend</h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={stats.monthlyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
-                <Tooltip formatter={fmtTooltip} contentStyle={{ borderRadius: 12 }} />
-                <Legend />
-                <Area type="monotone" dataKey="total" name="Group Total" stroke="#059669" fill="#D1FAE5" strokeWidth={2.5} />
-                <Area type="monotone" dataKey="myShare" name="My Share" stroke="#0284C7" fill="#E0F2FE" strokeWidth={2} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#303034" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#A1A1AA' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: '#A1A1AA' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
+                <Tooltip formatter={fmtTooltip} contentStyle={TOOLTIP_STYLE} itemStyle={{ color: '#FFFFFF' }} />
+                <Legend wrapperStyle={{ color: '#A1A1AA', fontSize: 12 }} />
+                <Area type="monotone" dataKey="total" name="Group Total" stroke="#FF7A00" fill="rgba(255,122,0,0.22)" strokeWidth={2.5} />
+                <Area type="monotone" dataKey="myShare" name="My Share" stroke="#F04438" fill="rgba(240,68,56,0.18)" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-bold text-slate-900">Category-Wise Spending</h2>
+          <h2 className="mb-4 text-base font-bold text-white">Category-Wise Spending</h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -128,38 +134,38 @@ export function AnalyticsPage() {
                     <Cell key={entry.name} fill={COLORS[idx % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={fmtTooltip} contentStyle={{ borderRadius: 12 }} />
-                <Legend />
+                <Tooltip formatter={fmtTooltip} contentStyle={TOOLTIP_STYLE} itemStyle={{ color: '#FFFFFF' }} />
+                <Legend wrapperStyle={{ color: '#A1A1AA', fontSize: 12 }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-bold text-slate-900">Group-Wise Spending</h2>
+          <h2 className="mb-4 text-base font-bold text-white">Group-Wise Spending</h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.groupData} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
-                <XAxis type="number" tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(v: number) => `₹${v}`} />
-                <YAxis type="category" dataKey="name" width={125} tick={{ fontSize: 11, fill: '#334155' }} />
-                <Tooltip formatter={fmtTooltip} contentStyle={{ borderRadius: 12 }} />
-                <Bar dataKey="value" name="Total Spend" fill="#059669" radius={[0, 6, 6, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#303034" horizontal={false} />
+                <XAxis type="number" tick={{ fontSize: 11, fill: '#A1A1AA' }} tickFormatter={(v: number) => `₹${v}`} />
+                <YAxis type="category" dataKey="name" width={125} tick={{ fontSize: 11, fill: '#D4D4D8' }} />
+                <Tooltip formatter={fmtTooltip} contentStyle={TOOLTIP_STYLE} itemStyle={{ color: '#FFFFFF' }} cursor={{ fill: 'rgba(255,122,0,0.08)' }} />
+                <Bar dataKey="value" name="Total Spend" fill="#FF7A00" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-bold text-slate-900">Individual Contributions (Paid)</h2>
+          <h2 className="mb-4 text-base font-bold text-white">Individual Contributions (Paid)</h2>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.contributionData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
-                <Tooltip formatter={fmtTooltip} contentStyle={{ borderRadius: 12 }} />
-                <Bar dataKey="value" name="Paid" fill="#0D9488" radius={[6, 6, 0, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#303034" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#A1A1AA' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: '#A1A1AA' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
+                <Tooltip formatter={fmtTooltip} contentStyle={TOOLTIP_STYLE} itemStyle={{ color: '#FFFFFF' }} cursor={{ fill: 'rgba(240,68,56,0.08)' }} />
+                <Bar dataKey="value" name="Paid" fill="#F04438" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

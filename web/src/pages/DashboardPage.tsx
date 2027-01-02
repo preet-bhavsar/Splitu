@@ -111,19 +111,19 @@ export function DashboardPage() {
 
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card className="bg-emerald-600 text-white border-emerald-600">
+      <Card className="bg-gradient-to-br from-[#24160E] via-[#171719] to-[#171719] border-[#FF7A00]/40">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wide text-emerald-100">
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#FFB366]">
               Overall Net Balance
             </span>
-            <Scale size={18} className="text-emerald-200" />
+            <Scale size={18} className="text-[#FF7A00]" />
           </div>
           <MoneyText
             paise={dashboardStats.overallNet}
             showSign
             className="mt-2 block text-3xl font-extrabold text-white"
           />
-          <p className="mt-1.5 text-xs text-emerald-100">
+          <p className="mt-1.5 text-xs text-[#A1A1AA]">
             {dashboardStats.overallNet > 0
               ? 'Overall, friends owe you money'
               : dashboardStats.overallNet < 0
@@ -134,28 +134,28 @@ export function DashboardPage() {
 
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#A1A1AA]">
               Total Owed to You
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#22C55E]/15 text-[#22C55E]">
               <ArrowDownLeft size={16} />
             </div>
           </div>
-          <MoneyText paise={dashboardStats.totalOwedToYou} className="mt-2 block text-2xl font-extrabold text-emerald-600" />
-          <p className="mt-1 text-xs text-slate-500">Across groups with positive balance</p>
+          <MoneyText paise={dashboardStats.totalOwedToYou} className="mt-2 block text-2xl font-extrabold text-[#22C55E]" />
+          <p className="mt-1 text-xs text-[#A1A1AA]">Across groups with positive balance</p>
         </Card>
 
         <Card>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <span className="text-xs font-semibold uppercase tracking-wide text-[#A1A1AA]">
               Total You Owe
             </span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F04438]/10 text-[#F04438]">
               <ArrowUpRight size={16} />
             </div>
           </div>
-          <MoneyText paise={dashboardStats.totalYouOwe} className="mt-2 block text-2xl font-extrabold text-rose-600" />
-          <p className="mt-1 text-xs text-slate-500">Pending settlements excluded until confirmed</p>
+          <MoneyText paise={dashboardStats.totalYouOwe} className="mt-2 block text-2xl font-extrabold text-[#F04438]" />
+          <p className="mt-1 text-xs text-[#A1A1AA]">Pending settlements excluded until confirmed</p>
         </Card>
       </div>
 
@@ -167,18 +167,18 @@ export function DashboardPage() {
             return (
               <Card
                 key={st.id}
-                className="flex flex-col justify-between gap-4 border-amber-200 bg-amber-50/60 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 border-[#FF7A00]/35 bg-[#FF7A00]/10 sm:flex-row sm:items-center"
               >
                 <div className="flex items-center gap-3">
                   <Avatar name={userName(st.fromUserId)} color={users.find((u) => u.id === st.fromUserId)?.avatarColor} size="sm" />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-bold text-slate-900">
+                      <p className="text-sm font-bold text-white">
                         {userName(st.fromUserId)} → {userName(st.toUserId)}
                       </p>
                       <Badge tone="amber">Pending confirmation</Badge>
                     </div>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-[#A1A1AA]">
                       {formatINR(st.amountMinor)} via {st.method.toUpperCase()}
                       {st.upiUtr ? ` · UTR ${st.upiUtr}` : ''}
                     </p>
@@ -209,10 +209,10 @@ export function DashboardPage() {
         <Card className="lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Monthly Expense Overview</h2>
-              <p className="text-xs text-slate-500">Your share vs total paid (settlements excluded)</p>
+              <h2 className="text-base font-bold text-white">Monthly Expense Overview</h2>
+              <p className="text-xs text-[#A1A1AA]">Your share vs total paid (settlements excluded)</p>
             </div>
-            <Link to="/analytics" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+            <Link to="/analytics" className="text-xs font-semibold text-[#FF7A00] hover:text-[#FF9933]">
               Full Analytics →
             </Link>
           </div>
@@ -226,15 +226,17 @@ export function DashboardPage() {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dashboardStats.monthlyChart}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 12, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#303034" vertical={false} />
+                  <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#A1A1AA' }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 12, fill: '#A1A1AA' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `₹${v}`} />
                   <Tooltip
                     formatter={(val: number) => `₹${val.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`}
-                    contentStyle={{ borderRadius: 12, borderColor: '#E2E8F0' }}
+                    contentStyle={{ backgroundColor: '#171719', borderRadius: 12, borderColor: '#303034', color: '#FFFFFF' }}
+                    itemStyle={{ color: '#FFFFFF' }}
+                    cursor={{ fill: 'rgba(255,122,0,0.08)' }}
                   />
-                  <Bar dataKey="share" name="My Share" fill="#059669" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="paid" name="Paid by Me" fill="#A7F3D0" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="share" name="My Share" fill="#FF7A00" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="paid" name="Paid by Me" fill="#F04438" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -243,8 +245,8 @@ export function DashboardPage() {
 
         <Card className="flex flex-col">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">Your Groups</h2>
-            <Link to="/groups" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+            <h2 className="text-base font-bold text-white">Your Groups</h2>
+            <Link to="/groups" className="text-xs font-semibold text-[#FF7A00] hover:text-[#FF9933]">
               View all
             </Link>
           </div>
@@ -261,22 +263,22 @@ export function DashboardPage() {
                 <Link
                   key={group.id}
                   to={`/groups/${group.id}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-3 transition-colors hover:border-emerald-200 hover:bg-emerald-50/40"
+                  className="flex items-center justify-between rounded-xl border border-[#303034] bg-[#222225]/70 px-3.5 py-3 transition-colors hover:border-[#FF7A00]/50 hover:bg-[#FF7A00]/10"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-slate-900">{group.name}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="truncate text-sm font-bold text-white">{group.name}</p>
+                    <p className="text-xs text-[#A1A1AA]">
                       {group.category} · {activeMembers} members
                     </p>
                   </div>
                   <div className="ml-3 flex items-center gap-1.5 text-right">
                     <div>
                       <MoneyText paise={myNet} colored showSign className="text-sm" />
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-[#A1A1AA]">
                         {myNet > 0 ? 'owed to you' : myNet < 0 ? 'you owe' : 'settled'}
                       </p>
                     </div>
-                    <ChevronRight size={15} className="text-slate-400" />
+                    <ChevronRight size={15} className="text-[#71717A]" />
                   </div>
                 </Link>
               ))}
@@ -289,10 +291,10 @@ export function DashboardPage() {
       <Card className="mt-6">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-slate-900">Recent Transactions</h2>
-            <p className="text-xs text-slate-500">Latest expenses recorded across your groups</p>
+            <h2 className="text-base font-bold text-white">Recent Transactions</h2>
+            <p className="text-xs text-[#A1A1AA]">Latest expenses recorded across your groups</p>
           </div>
-          <Link to="/history" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+          <Link to="/history" className="text-xs font-semibold text-[#FF7A00] hover:text-[#FF9933]">
             Full History →
           </Link>
         </div>
@@ -304,7 +306,7 @@ export function DashboardPage() {
             description="Add an expense to track shared spending."
           />
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#303034]">
             {recentExpenses.map((exp) => {
               const group = groups.find((g) => g.id === exp.groupId);
               const payerName =
@@ -316,22 +318,22 @@ export function DashboardPage() {
                 <Link
                   key={exp.id}
                   to={`/expenses/${exp.id}`}
-                  className="flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-slate-50 -mx-2 px-2 rounded-xl"
+                  className="flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-[#222225] -mx-2 px-2 rounded-xl"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF7A00]/15 text-[#FF7A00]">
                       <Receipt size={18} />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-slate-900">{exp.title}</p>
-                      <p className="truncate text-xs text-slate-500">
+                      <p className="truncate text-sm font-bold text-white">{exp.title}</p>
+                      <p className="truncate text-xs text-[#A1A1AA]">
                         {group?.name ?? 'Group'} · Paid by {payerName} · {formatDateShort(exp.expenseDate)}
                       </p>
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <MoneyText paise={exp.totalAmountMinor} className="text-sm text-slate-900" />
-                    <p className="text-xs text-slate-500">
+                    <MoneyText paise={exp.totalAmountMinor} className="text-sm text-white" />
+                    <p className="text-xs text-[#A1A1AA]">
                       Your share: {formatINR(myShare)}
                     </p>
                   </div>

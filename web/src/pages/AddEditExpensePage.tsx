@@ -152,7 +152,7 @@ export function AddEditExpensePage() {
   }, [totalMinor, splitType, rows]);
 
   const userName = (id: string) => users.find((u) => u.id === id)?.name ?? 'Member';
-  const userColor = (id: string) => users.find((u) => u.id === id)?.avatarColor ?? '#059669';
+  const userColor = (id: string) => users.find((u) => u.id === id)?.avatarColor ?? '#FF7A00';
 
   const updateRow = (userId: string, patch: Partial<DraftRow>) => {
     setRows((prev) => prev.map((r) => (r.userId === userId ? { ...r, ...patch } : r)));
@@ -244,7 +244,7 @@ export function AddEditExpensePage() {
     <div className="mx-auto max-w-3xl">
       <Link
         to={isEditing && existing ? `/expenses/${existing.id}` : groupId ? `/groups/${groupId}` : '/dashboard'}
-        className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-slate-900"
+        className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#A1A1AA] hover:text-white"
       >
         <ArrowLeft size={16} /> Back
       </Link>
@@ -309,10 +309,10 @@ export function AddEditExpensePage() {
         <Card className="space-y-4">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-base font-bold text-slate-900">Split Method</h2>
-              <p className="text-xs text-slate-500">Live preview updates automatically as you type.</p>
+              <h2 className="text-base font-bold text-white">Split Method</h2>
+              <p className="text-xs text-[#A1A1AA]">Live preview updates automatically as you type.</p>
             </div>
-            <div className="flex rounded-xl bg-slate-100 p-1">
+            <div className="flex rounded-xl bg-[#222225] p-1">
               {(
                 [
                   ['equal', 'Equal'],
@@ -327,8 +327,8 @@ export function AddEditExpensePage() {
                   onClick={() => setSplitType(key)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                     splitType === key
-                      ? 'bg-white text-emerald-700 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#171719] text-[#FF9933] shadow-sm'
+                      : 'text-[#A1A1AA] hover:text-white'
                   }`}
                 >
                   {label}
@@ -337,7 +337,7 @@ export function AddEditExpensePage() {
             </div>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#303034]">
             {rows.map((r) => {
               const allocated = splitPreview?.ok
                 ? splitPreview.splits.find((s) => s.userId === r.userId)?.owedAmountMinor ?? 0
@@ -349,10 +349,10 @@ export function AddEditExpensePage() {
                       type="checkbox"
                       checked={r.isIncluded}
                       onChange={(e) => updateRow(r.userId, { isIncluded: e.target.checked })}
-                      className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                      className="h-4 w-4 rounded border-[#404047] text-[#FF7A00] focus:ring-[#FF7A00]"
                     />
                     <Avatar name={userName(r.userId)} color={userColor(r.userId)} size="sm" />
-                    <span className={`truncate text-sm font-semibold ${r.isIncluded ? 'text-slate-900' : 'text-slate-400'}`}>
+                    <span className={`truncate text-sm font-semibold ${r.isIncluded ? 'text-white' : 'text-[#71717A]'}`}>
                       {userName(r.userId)} {r.userId === currentUserId ? '(You)' : ''}
                     </span>
                   </label>
@@ -375,7 +375,7 @@ export function AddEditExpensePage() {
                           placeholder="0"
                           className="h-9 w-24 pr-7 text-right tabular-nums"
                         />
-                        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">%</span>
+                        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#71717A]">%</span>
                       </div>
                     ) : splitType === 'shares' ? (
                       <Input
@@ -390,7 +390,7 @@ export function AddEditExpensePage() {
                     <div className="w-24 text-right">
                       <MoneyText
                         paise={r.isIncluded ? allocated : 0}
-                        className={`text-sm ${r.isIncluded ? 'text-slate-900' : 'text-slate-400'}`}
+                        className={`text-sm ${r.isIncluded ? 'text-white' : 'text-[#71717A]'}`}
                       />
                     </div>
                   </div>
@@ -402,14 +402,14 @@ export function AddEditExpensePage() {
           {/* Live Validation Bar */}
           {totalMinor > 0 ? (
             splitPreview?.ok ? (
-              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800">
+              <div className="flex items-center justify-between rounded-xl border border-[#FF7A00]/35 bg-[#FF7A00]/15 px-4 py-2.5 text-xs font-semibold text-[#FFB366]">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 size={15} /> Split matches bill total exactly
                 </span>
                 <span className="tabular-nums">{formatINR(totalMinor)} / {formatINR(totalMinor)}</span>
               </div>
             ) : (
-              <div className="flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-700">
+              <div className="flex items-center justify-between rounded-xl border border-[#F04438]/35 bg-[#F04438]/10 px-4 py-2.5 text-xs font-semibold text-[#FF6B60]">
                 <span className="flex items-center gap-1.5">
                   <AlertCircle size={15} /> {splitPreview?.error ?? 'Check split inputs'}
                 </span>
@@ -438,24 +438,24 @@ export function AddEditExpensePage() {
 
           <Field label="Receipt upload (optional)" hint="JPEG, PNG, WebP, or PDF up to 5 MB.">
             {receipt ? (
-              <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div className="flex items-center justify-between rounded-xl border border-[#303034] bg-[#222225] p-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <FileImage size={20} className="text-emerald-600 shrink-0" />
+                  <FileImage size={20} className="text-[#FF7A00] shrink-0" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900">{receipt.fileName}</p>
-                    <p className="text-xs text-slate-500">{(receipt.sizeBytes / 1024).toFixed(1)} KB</p>
+                    <p className="truncate text-sm font-semibold text-white">{receipt.fileName}</p>
+                    <p className="text-xs text-[#A1A1AA]">{(receipt.sizeBytes / 1024).toFixed(1)} KB</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setReceipt(null)}
-                  className="rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                  className="rounded-lg p-2 text-[#71717A] hover:bg-[#F04438]/10 hover:text-[#F04438]"
                 >
                   <Trash2 size={16} />
                 </button>
               </div>
             ) : (
-              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/60 px-4 py-6 text-sm font-semibold text-slate-600 transition-colors hover:border-emerald-400 hover:bg-emerald-50/40 hover:text-emerald-700">
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#303034] bg-[#222225]/60 px-4 py-6 text-sm font-semibold text-[#A1A1AA] transition-colors hover:border-[#FF7A00]/60 hover:bg-[#FF7A00]/10 hover:text-[#FF9933]">
                 <Upload size={18} />
                 {uploadingReceipt ? 'Uploading receipt…' : 'Click to upload receipt'}
                 <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="hidden" disabled={uploadingReceipt} onChange={(e) => void handleReceiptChange(e)} />

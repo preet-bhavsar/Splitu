@@ -117,8 +117,8 @@ export function SettleUpPage() {
       {/* Smart Settlement Suggestions */}
       <div className="mb-8">
         <div className="mb-3 flex items-center gap-2">
-          <Sparkles size={17} className="text-emerald-600" />
-          <h2 className="text-base font-bold text-slate-900">Optimized Payment Suggestions</h2>
+          <Sparkles size={17} className="text-[#FF7A00]" />
+          <h2 className="text-base font-bold text-white">Optimized Payment Suggestions</h2>
         </div>
 
         {suggestions.length === 0 ? (
@@ -132,16 +132,16 @@ export function SettleUpPage() {
                 <Card key={`${sg.groupId}-${sg.from}-${sg.to}`} className="flex flex-col justify-between gap-3">
                   <div>
                     <Badge tone="emerald">{sg.groupName}</Badge>
-                    <div className="mt-3 flex items-center gap-2.5 text-sm font-bold text-slate-900">
+                    <div className="mt-3 flex items-center gap-2.5 text-sm font-bold text-white">
                       <Avatar name={from?.name ?? 'M'} color={from?.avatarColor} size="sm" />
                       <span>{sg.from === currentUserId ? 'You' : from?.name}</span>
-                      <ArrowRight size={15} className="text-slate-400" />
+                      <ArrowRight size={15} className="text-[#71717A]" />
                       <Avatar name={to?.name ?? 'M'} color={to?.avatarColor} size="sm" />
                       <span>{sg.to === currentUserId ? 'You' : to?.name}</span>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                    <MoneyText paise={sg.amount} className="text-lg font-extrabold text-slate-900" />
+                  <div className="flex items-center justify-between border-t border-[#303034] pt-3">
+                    <MoneyText paise={sg.amount} className="text-lg font-extrabold text-white" />
                     <div className="flex gap-2">
                       <Button
                         size="sm"
@@ -155,7 +155,7 @@ export function SettleUpPage() {
                             toColor: to?.avatarColor,
                             toVpa: to?.upiId,
                             amount: sg.amount,
-                            note: `Splitu ${sg.groupName}`,
+                            note: `Paymigo ${sg.groupName}`,
                           })
                         }
                       >
@@ -187,8 +187,8 @@ export function SettleUpPage() {
 
       {/* Manual / Partial Settlement Form */}
       <Card className="mb-8 p-6">
-        <h2 className="mb-1 text-base font-bold text-slate-900">Record Full or Partial Settlement</h2>
-        <p className="mb-4 text-xs text-slate-500">
+        <h2 className="mb-1 text-base font-bold text-white">Record Full or Partial Settlement</h2>
+        <p className="mb-4 text-xs text-[#A1A1AA]">
           Payments recorded by the sender stay pending until the recipient confirms receipt.
         </p>
         <form onSubmit={handleRecord} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -241,11 +241,11 @@ export function SettleUpPage() {
       </Card>
 
       {/* Settlement History */}
-      <h2 className="mb-3 text-base font-bold text-slate-900">Settlement History</h2>
+      <h2 className="mb-3 text-base font-bold text-white">Settlement History</h2>
       {settlements.length === 0 ? (
         <EmptyState title="No settlements yet" description="Recorded repayments will appear here." />
       ) : (
-        <Card className="divide-y divide-slate-100 p-0">
+        <Card className="divide-y divide-[#303034] p-0">
           {settlements.map((st) => {
             const group = groups.find((g) => g.id === st.groupId);
             const from = getUser(st.fromUserId);
@@ -260,20 +260,20 @@ export function SettleUpPage() {
               <div key={st.id} className="flex flex-col justify-between gap-3 px-5 py-4 sm:flex-row sm:items-center">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold text-white">
                       {from?.name ?? 'Member'} → {to?.name ?? 'Member'}
                     </p>
                     <Badge tone={tone}>{st.status}</Badge>
                     <Badge tone="neutral">{st.method.toUpperCase()}</Badge>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-[#A1A1AA]">
                     {group?.name ?? 'Group'} · {formatDateShort(st.paidAt)}
                     {st.upiUtr ? ` · UTR ${st.upiUtr}` : ''}
                     {st.note ? ` · ${st.note}` : ''}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MoneyText paise={st.amountMinor} className="mr-2 text-sm text-slate-900" />
+                  <MoneyText paise={st.amountMinor} className="mr-2 text-sm text-white" />
                   {st.status === 'pending' && st.toUserId === currentUserId ? (
                     <>
                       <Button size="sm" onClick={() => confirmSettlement(st.id)}>

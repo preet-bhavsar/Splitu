@@ -11,28 +11,37 @@ export function findProjectRoots(): { repoRoot: string | null; webRoot: string |
     startDirs.add(__dirname);
   }
   startDirs.add(process.cwd());
+  if (process.env.INIT_CWD) startDirs.add(process.env.INIT_CWD);
+  if (process.env.PWD) startDirs.add(process.env.PWD);
 
   let repoRoot: string | null = null;
   let webRoot: string | null = null;
 
   for (const start of startDirs) {
     let dir = path.resolve(start);
-    for (let depth = 0; depth < 8; depth++) {
-      if (!repoRoot && existsSync(path.join(dir, 'netlify.toml'))) {
-        repoRoot = dir;
-        const candidateWeb = path.join(dir, 'web');
-        if (!webRoot && existsSync(path.join(candidateWeb, 'package.json'))) {
-          webRoot = candidateWeb;
+    for (let depth = 0; depth < 10; depth++) {
+      const insideNetlifyInternal = dir.split(path.sep).includes('.netlify');
+      if (!insideNetlifyInternal) {
+        if (
+          !repoRoot &&
+          existsSync(path.join(dir, 'netlify.toml')) &&
+          existsSync(path.join(dir, 'package.json'))
+        ) {
+          repoRoot = dir;
+          const candidateWeb = path.join(dir, 'web');
+          if (!webRoot && existsSync(path.join(candidateWeb, 'package.json'))) {
+            webRoot = candidateWeb;
+          }
         }
-      }
-      if (
-        !webRoot &&
-        existsSync(path.join(dir, 'package.json')) &&
-        existsSync(path.join(dir, 'vite.config.ts'))
-      ) {
-        webRoot = dir;
-        if (!repoRoot && existsSync(path.join(path.dirname(dir), 'netlify.toml'))) {
-          repoRoot = path.dirname(dir);
+        if (
+          !webRoot &&
+          existsSync(path.join(dir, 'package.json')) &&
+          existsSync(path.join(dir, 'vite.config.ts'))
+        ) {
+          webRoot = dir;
+          if (!repoRoot && existsSync(path.join(path.dirname(dir), 'netlify.toml'))) {
+            repoRoot = path.dirname(dir);
+          }
         }
       }
       const parent = path.dirname(dir);

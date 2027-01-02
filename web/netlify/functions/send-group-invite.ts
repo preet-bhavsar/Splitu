@@ -18,7 +18,7 @@ import {
 } from './_shared/http';
 import { getServerEnv } from './_shared/serverEnv';
 
-const DEFAULT_FROM = 'Splitu <onboarding@resend.dev>';
+const DEFAULT_FROM = 'Paymigo <onboarding@resend.dev>';
 
 function isTestingSender(fromAddress: string): boolean {
   return fromAddress.toLowerCase().includes('onboarding@resend.dev');
@@ -137,9 +137,9 @@ export const handler: Handler = async (event) => {
     const nowIso = new Date(nowMs).toISOString();
     const expiresAtIso = new Date(nowMs + ttlHours * 60 * 60 * 1000).toISOString();
     const inviterName = String(
-      inviterSnap.data()?.name ?? decoded?.name ?? decoded?.email?.split('@')[0] ?? 'A Splitu member',
+      inviterSnap.data()?.name ?? decoded?.name ?? decoded?.email?.split('@')[0] ?? 'A Paymigo member',
     );
-    const groupName = String(group.name ?? 'Splitu Group');
+    const groupName = String(group.name ?? 'Paymigo Group');
     const groupCategory = String(group.category ?? 'Shared Expenses');
     const baseUrl = getServerEnv('APP_BASE_URL')?.replace(/\/+$/, '') || resolveAppBaseUrl(event);
     const inviteUrl = `${baseUrl}/invite/${encodeURIComponent(rawToken)}`;

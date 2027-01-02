@@ -1,28 +1,57 @@
 import React from 'react';
-import { X, CheckCircle2, AlertCircle, Info, Wallet } from 'lucide-react';
+import { X, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { cn, getInitials } from '@/lib/utils';
 import { formatINR } from '@/core/money';
 import { useAppStore } from '@/store/useAppStore';
 
 /* -------------------------------------------------------------------------- */
-/* Brand Logo                                                                 */
+/* Paymigo Brand Logo (Split-payment interlocking arrows in orange & red)     */
 /* -------------------------------------------------------------------------- */
-export function BrandLogo({ size = 'md', showTagline = false }: { size?: 'sm' | 'md' | 'lg'; showTagline?: boolean }) {
-  const iconBox = size === 'sm' ? 'h-8 w-8 rounded-lg' : size === 'lg' ? 'h-11 w-11 rounded-xl' : 'h-9 w-9 rounded-xl';
-  const iconSz = size === 'sm' ? 16 : size === 'lg' ? 22 : 18;
+export function PaymigoIcon({ size = 36 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect width="64" height="64" rx="16" fill="#171719" />
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#303034" strokeWidth="3" />
+      <path
+        d="M16 25.5C16 22.46 18.46 20 21.5 20H39a2.5 2.5 0 0 1 0 5H21.5a.5.5 0 0 0-.5.5v4.5a2.5 2.5 0 0 1-5 0v-4.5z"
+        fill="#FF7A00"
+      />
+      <path d="M40.5 16l7.5 6.5-7.5 6.5v-13z" fill="#FF7A00" />
+      <path
+        d="M48 38.5C48 41.54 45.54 44 42.5 44H25a2.5 2.5 0 0 1 0-5h17.5a.5.5 0 0 0 .5-.5V34a2.5 2.5 0 0 1 5 0v4.5z"
+        fill="#F04438"
+      />
+      <path d="M23.5 48L16 41.5l7.5-6.5v13z" fill="#F04438" />
+    </svg>
+  );
+}
+
+export function BrandLogo({
+  size = 'md',
+  showTagline = false,
+}: {
+  size?: 'sm' | 'md' | 'lg';
+  showTagline?: boolean;
+}) {
+  const iconSz = size === 'sm' ? 32 : size === 'lg' ? 44 : 36;
   const textSz = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-xl';
 
   return (
     <div className="flex items-center gap-2.5">
-      <div className={cn('flex items-center justify-center bg-emerald-600 text-white shadow-sm', iconBox)}>
-        <Wallet size={iconSz} strokeWidth={2.2} />
-      </div>
+      <PaymigoIcon size={iconSz} />
       <div className="leading-tight">
-        <div className={cn('font-extrabold tracking-tight text-slate-900', textSz)}>
-          Split<span className="text-emerald-600">u</span>
+        <div className={cn('font-extrabold tracking-tight text-white', textSz)}>
+          Pay<span className="text-[#FF7A00]">migo</span>
         </div>
         {showTagline ? (
-          <p className="text-xs font-medium text-slate-500">Split bills, not friendships.</p>
+          <p className="text-xs font-medium text-[#A1A1AA]">Split smart. Pay together.</p>
         ) : null}
       </div>
     </div>
@@ -49,11 +78,15 @@ export function Button({
   ...props
 }: ButtonProps) {
   const styles = {
-    primary: 'bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 shadow-sm',
-    secondary: 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100',
-    outline: 'border border-slate-200 bg-white text-slate-800 hover:bg-slate-50',
-    ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-    danger: 'bg-rose-600 text-white hover:bg-rose-700 shadow-sm',
+    primary:
+      'bg-[#FF7A00] text-[#0B0B0D] font-bold hover:bg-[#FF8C1A] active:bg-[#E56E00] shadow-glow',
+    secondary:
+      'bg-[#FF7A00]/15 text-[#FF9933] border border-[#FF7A00]/25 hover:bg-[#FF7A00]/25 active:bg-[#FF7A00]/30',
+    outline:
+      'border border-[#303034] bg-[#222225] text-white hover:bg-[#2C2C31] hover:border-[#404047] active:bg-[#1B1B1E]',
+    ghost: 'text-[#A1A1AA] hover:bg-[#222225] hover:text-white',
+    danger:
+      'bg-[#F04438] text-white hover:bg-[#D92D20] active:bg-[#B42318] shadow-sm',
   }[variant];
 
   const sizes = {
@@ -67,7 +100,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap',
+        'inline-flex items-center justify-center font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0D] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap',
         styles,
         sizes,
         className,
@@ -93,7 +126,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card',
+        'rounded-2xl border border-[#303034] bg-[#171719] p-5 shadow-card transition-colors',
         className,
       )}
       {...props}
@@ -116,12 +149,12 @@ interface FieldProps {
 export function Field({ label, error, hint, children }: FieldProps) {
   return (
     <div className="space-y-1.5">
-      {label ? <label className="block text-sm font-semibold text-slate-800">{label}</label> : null}
+      {label ? <label className="block text-sm font-semibold text-white">{label}</label> : null}
       {children}
       {error ? (
-        <p className="text-xs font-medium text-rose-600">{error}</p>
+        <p className="text-xs font-medium text-[#F04438]">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-slate-500">{hint}</p>
+        <p className="text-xs text-[#A1A1AA]">{hint}</p>
       ) : null}
     </div>
   );
@@ -134,8 +167,10 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      'h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:bg-slate-50 disabled:text-slate-500',
-      error ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200',
+      'h-11 w-full rounded-xl border bg-[#222225] px-3.5 text-sm text-white placeholder:text-[#71717A] transition-colors focus:outline-none focus:ring-2 disabled:bg-[#171719] disabled:text-[#71717A]',
+      error
+        ? 'border-[#F04438] focus:border-[#F04438] focus:ring-[#F04438]/25'
+        : 'border-[#303034] focus:border-[#FF7A00] focus:ring-[#FF7A00]/25',
       className,
     )}
     {...props}
@@ -150,7 +185,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      'h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20',
+      'h-11 w-full rounded-xl border border-[#303034] bg-[#222225] px-3.5 text-sm text-white transition-colors focus:border-[#FF7A00] focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/25',
       className,
     )}
     {...props}
@@ -165,7 +200,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20',
+      'w-full rounded-xl border border-[#303034] bg-[#222225] px-3.5 py-2.5 text-sm text-white placeholder:text-[#71717A] transition-colors focus:border-[#FF7A00] focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/25',
       className,
     )}
     {...props}
@@ -192,10 +227,10 @@ export function MoneyText({
   const colorClass = !colored
     ? ''
     : paise > 0
-      ? 'text-emerald-600'
+      ? 'text-[#22C55E]'
       : paise < 0
-        ? 'text-rose-600'
-        : 'text-slate-500';
+        ? 'text-[#F04438]'
+        : 'text-[#A1A1AA]';
   return (
     <span className={cn('tabular-nums font-semibold', colorClass, className)}>
       {formatINR(paise, { showSign, compactWhole })}
@@ -208,7 +243,7 @@ export function MoneyText({
 /* -------------------------------------------------------------------------- */
 export function Avatar({
   name,
-  color = '#059669',
+  color = '#FF7A00',
   size = 'md',
   photoURL,
 }: {
@@ -233,14 +268,17 @@ export function Avatar({
         title={name}
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
-        className={cn('inline-block shrink-0 rounded-full object-cover', sz)}
+        className={cn('inline-block shrink-0 rounded-full object-cover ring-1 ring-[#303034]', sz)}
       />
     );
   }
 
   return (
     <div
-      className={cn('inline-flex shrink-0 items-center justify-center rounded-full font-bold text-white', sz)}
+      className={cn(
+        'inline-flex shrink-0 items-center justify-center rounded-full font-bold text-white ring-1 ring-white/10',
+        sz,
+      )}
       style={{ backgroundColor: color }}
       title={name}
     >
@@ -259,11 +297,11 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    neutral: 'bg-slate-100 text-slate-700',
-    emerald: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/15',
-    rose: 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/15',
-    amber: 'bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-600/20',
-    sky: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/15',
+    neutral: 'bg-[#222225] text-[#A1A1AA] ring-1 ring-inset ring-[#303034]',
+    emerald: 'bg-[#22C55E]/15 text-[#4ADE80] ring-1 ring-inset ring-[#22C55E]/30',
+    rose: 'bg-[#F04438]/15 text-[#FF6B60] ring-1 ring-inset ring-[#F04438]/30',
+    amber: 'bg-[#FF7A00]/15 text-[#FF9933] ring-1 ring-inset ring-[#FF7A00]/30',
+    sky: 'bg-[#FF7A00]/10 text-[#FFB366] ring-1 ring-inset ring-[#FF7A00]/20',
   }[tone];
 
   return (
@@ -288,8 +326,8 @@ export function PageHeader({
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[28px]">{title}</h1>
-        {subtitle ? <p className="mt-1 text-sm text-slate-500">{subtitle}</p> : null}
+        <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-[28px]">{title}</h1>
+        {subtitle ? <p className="mt-1 text-sm text-[#A1A1AA]">{subtitle}</p> : null}
       </div>
       {action ? <div className="flex flex-wrap items-center gap-2.5">{action}</div> : null}
     </div>
@@ -308,14 +346,14 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#303034] bg-[#171719] px-6 py-12 text-center">
       {icon ? (
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF7A00]/15 text-[#FF7A00]">
           {icon}
         </div>
       ) : null}
-      <h3 className="text-base font-bold text-slate-900">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-slate-500">{description}</p>
+      <h3 className="text-base font-bold text-white">{title}</h3>
+      <p className="mt-1 max-w-sm text-sm text-[#A1A1AA]">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
@@ -340,23 +378,23 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-[3px]"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className={cn('w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-elevated', maxWidth)}
+        className={cn('w-full rounded-2xl border border-[#303034] bg-[#171719] p-6 shadow-elevated', maxWidth)}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between gap-4">
-          <h2 className="text-lg font-extrabold text-slate-900">{title}</h2>
+          <h2 className="text-lg font-extrabold text-white">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1.5 text-[#A1A1AA] transition-colors hover:bg-[#222225] hover:text-white"
           >
             <X size={18} />
           </button>
@@ -386,7 +424,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-sm">
-      <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
+      <p className="text-sm leading-relaxed text-[#A1A1AA]">{description}</p>
       <div className="mt-6 flex items-center justify-end gap-2.5">
         <Button variant="outline" onClick={onClose}>
           Cancel
@@ -419,10 +457,10 @@ export function ToastContainer() {
         const Icon = t.tone === 'error' ? AlertCircle : t.tone === 'info' ? Info : CheckCircle2;
         const style =
           t.tone === 'error'
-            ? 'border-rose-200 bg-rose-50 text-rose-800'
+            ? 'border-[#F04438]/40 bg-[#1F1414] text-[#FF8A80]'
             : t.tone === 'info'
-              ? 'border-sky-200 bg-sky-50 text-sky-900'
-              : 'border-emerald-200 bg-emerald-50 text-emerald-900';
+              ? 'border-[#FF7A00]/40 bg-[#1F1914] text-[#FFB366]'
+              : 'border-[#22C55E]/40 bg-[#141F18] text-[#4ADE80]';
         return (
           <div
             key={t.id}
@@ -433,7 +471,11 @@ export function ToastContainer() {
           >
             <Icon size={17} className="shrink-0" />
             <span>{t.message}</span>
-            <button type="button" onClick={() => dismiss(t.id)} className="ml-2 opacity-60 hover:opacity-100">
+            <button
+              type="button"
+              onClick={() => dismiss(t.id)}
+              className="ml-2 opacity-60 transition-opacity hover:opacity-100"
+            >
               <X size={15} />
             </button>
           </div>

@@ -66,20 +66,20 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-10">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0B0D] px-4 py-10">
       <Link to="/" className="mb-8">
         <BrandLogo size="lg" showTagline />
       </Link>
       <Card className="w-full max-w-md p-7">
-        <h1 className="text-2xl font-extrabold text-slate-900">Welcome back</h1>
-        <p className="mt-1 text-sm text-slate-500">Sign in to manage your shared expenses.</p>
+        <h1 className="text-2xl font-extrabold text-white">Welcome back</h1>
+        <p className="mt-1 text-sm text-[#A1A1AA]">Sign in to manage your shared expenses.</p>
 
         {authError ? (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800"
+            className="mt-4 flex items-start gap-2 rounded-xl border border-[#F04438]/35 bg-[#F04438]/10 px-3.5 py-2.5 text-xs font-medium text-[#FF8A80]"
           >
-            <AlertCircle size={15} className="mt-0.5 shrink-0 text-rose-600" />
+            <AlertCircle size={15} className="mt-0.5 shrink-0 text-[#F04438]" />
             <span>{authError}</span>
           </div>
         ) : null}
@@ -104,7 +104,7 @@ export function LoginPage() {
             />
           </Field>
           <div className="flex justify-end">
-            <Link to="/forgot-password" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+            <Link to="/forgot-password" className="text-xs font-semibold text-[#FF7A00] hover:text-[#FF9933]">
               Forgot password?
             </Link>
           </div>
@@ -114,9 +114,9 @@ export function LoginPage() {
         </form>
 
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-slate-200" />
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">or</span>
-          <div className="h-px flex-1 bg-slate-200" />
+          <div className="h-px flex-1 bg-[#303034]" />
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#71717A]">or</span>
+          <div className="h-px flex-1 bg-[#303034]" />
         </div>
 
         <GoogleAuthButton
@@ -133,9 +133,9 @@ export function LoginPage() {
           }}
         />
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-[#A1A1AA]">
           Don’t have an account?{' '}
-          <Link to="/signup" className="font-bold text-emerald-600 hover:text-emerald-700">
+          <Link to="/signup" className="font-bold text-[#FF7A00] hover:text-[#FF9933]">
             Create one
           </Link>
         </p>
